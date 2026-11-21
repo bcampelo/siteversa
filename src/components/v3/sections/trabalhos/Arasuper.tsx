@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Burst, Engraving, Hand, Parallax } from "@/components/v3/ink";
 import { CASES } from "@/lib/content-v3";
 import { cn } from "@/lib/utils";
@@ -5,39 +6,25 @@ import { CaseFrame } from "./CaseFrame";
 
 const c = CASES.arasuper;
 
-const TONES = {
-  green: "bg-case-green text-chalk",
-  yellow: "bg-case-yellow text-case-navy",
-  white: "bg-chalk text-case-green",
-} as const;
-
 /** Some nas bordas de cima e de baixo para as colunas não terminarem num corte seco. */
 const FADE =
   "linear-gradient(transparent, var(--color-ink) 16%, var(--color-ink) 84%, transparent)";
 const fadeStyle = { maskImage: FADE, WebkitMaskImage: FADE };
 
 function Tile({
-  tone,
-  text,
-  compact,
+  tile,
 }: {
-  tone: keyof typeof TONES;
-  text: string;
-  compact?: boolean;
+  tile: { src: string; width: number; height: number; alt: string };
 }) {
   return (
-    <div
-      className={cn(
-        "flex aspect-[4/5] flex-col justify-end rounded-[14px] font-display leading-[1.05] font-medium tracking-[-0.02em]",
-        compact ? "p-4 text-[17px]" : "p-5 text-[22px]",
-        TONES[tone],
-      )}
-    >
-      {text}
-      <small className="mt-2 font-sans text-[12px] tracking-normal">
-        {c.tileBrand}
-      </small>
-    </div>
+    <Image
+      src={tile.src}
+      alt={tile.alt}
+      width={tile.width}
+      height={tile.height}
+      sizes="(min-width: 760px) 240px, 45vw"
+      className="block h-auto w-full rounded-[14px]"
+    />
   );
 }
 
@@ -64,7 +51,7 @@ function Colunas({ count, compact }: { count: 2 | 3; compact?: boolean }) {
           style={{ marginTop: compact ? col.marginTop / 2 : col.marginTop }}
         >
           {[...col.tiles, ...col.tiles].map((t, j) => (
-            <Tile key={j} tone={t.tone} text={t.text} compact={compact} />
+            <Tile key={j} tile={t} />
           ))}
         </div>
       ))}

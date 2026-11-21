@@ -127,68 +127,75 @@ export const CASES = {
   translima: {
     name: "TransLima Express",
     description:
-      "Tráfego pago no Meta, um anúncio por temperatura de público.",
+      "Tráfego pago no Meta, um anúncio para cada momento do cliente.",
     stageLabel:
-      "Três anúncios da TransLima Express, um para público frio, um para morno e um para quente, ao lado do Atlas de mármore",
+      "Três slides do case da TransLima Express com a estratégia e os números da conta, ao lado do Atlas de mármore",
     statueAlt: "Atlas de mármore carregando uma caixa de papelão",
     note: "a carga é o cliente",
-    /** Esquerda e direita abrem em leque; o do meio é o principal. */
-    ads: {
-      left: { title: "Sua carga chega.", button: "Chamar no WhatsApp" },
-      right: { title: "Sua carga em boas mãos.", button: "Chamar no WhatsApp" },
+    /**
+     * Slides reais do case (1080x1350, reduzidos para 600x750). Esquerda e
+     * direita abrem em leque; o do meio, com os números, é o principal.
+     */
+    slides: {
+      left: {
+        src: "/v3/translima/case-02.webp",
+        alt: "Slide: quem vê o anúncio hoje quase nunca tem algo para enviar hoje.",
+      },
+      right: {
+        src: "/v3/translima/case-04.webp",
+        alt: "Slide: para quem já conhece, um anúncio com botão de WhatsApp. As conversas começaram a chegar pelo botão.",
+      },
       center: {
-        brand: "TransLima Express",
-        title: "Entrega sem dor de cabeça.",
-        button: "Chamar no WhatsApp",
+        src: "/v3/translima/case-03.webp",
+        alt: "Slide: para quem ainda não precisa, o anúncio leva ao perfil. 42.783 pessoas alcançadas no último mês, 210 mil visualizações do vídeo e mais 847 seguidores desde agosto.",
       },
     },
-    temperatures: { cold: "frio", warm: "morno", hot: "quente" },
   },
   arasuper: {
     name: "Drogaria Arasuper",
     description: "Artes e conteúdo para a farmácia, nas cores da loja.",
     stageLabel:
-      "Artes da Drogaria Arasuper passando em colunas, ao lado da Hígia de mármore",
+      "Stories e display de balcão da Drogaria Arasuper passando em colunas, ao lado da Hígia de mármore",
     statueAlt:
       "Hígia de mármore, deusa da saúde, segurando um frasco de remédio",
     note: "o balcão de sempre, no feed",
     pause: "Pausar",
     resume: "Continuar",
     /**
-     * Três colunas de três artes; cada coluna é repetida uma vez no DOM para o
-     * laço de 30s fechar sem salto. `tone` escolhe o fundo (green, yellow,
-     * white), `marginTop` desloca a coluna em px e `reverse` inverte o sentido.
+     * Artes reais da farmácia (stories, status e o display de balcão com QR
+     * codes). Cada coluna é repetida uma vez no DOM para o laço de 30s fechar
+     * sem salto. As artes mantêm a proporção original; `marginTop` desloca a
+     * coluna em px e `reverse` inverte o sentido.
      */
     columns: [
       {
         marginTop: 0,
         reverse: false,
         tiles: [
-          { tone: "green", text: "Ofertas da semana" },
-          { tone: "white", text: "Tire suas dúvidas no balcão" },
-          { tone: "yellow", text: "Fale no WhatsApp" },
+          { src: "/v3/arasuper/story-branco.webp", width: 480, height: 853, alt: "Story branco: quer receber nossas ofertas no WhatsApp?" },
+          { src: "/v3/arasuper/balcao-loja.webp", width: 480, height: 322, alt: "Display de balcão com dois QR codes sobre o balcão da farmácia." },
+          { src: "/v3/arasuper/instagram.webp", width: 480, height: 600, alt: "Arte: Drogaria Arasuper Betel está no Instagram, com QR code." },
         ],
       },
       {
         marginTop: -120,
         reverse: true,
         tiles: [
-          { tone: "yellow", text: "Cuidado com a pele" },
-          { tone: "green", text: "Unidade Betel" },
-          { tone: "white", text: "Dica da farmacêutica" },
+          { src: "/v3/arasuper/story-vermelho.webp", width: 480, height: 853, alt: "Story vermelho: quer receber nossas ofertas no WhatsApp?" },
+          { src: "/v3/arasuper/balcao-arte.webp", width: 480, height: 342, alt: "Arte do display de balcão: grupo de ofertas e Instagram." },
+          { src: "/v3/arasuper/status.webp", width: 480, height: 853, alt: "Status do WhatsApp: Drogaria Arasuper Betel está no Instagram." },
         ],
       },
       {
         marginTop: -60,
         reverse: false,
         tiles: [
-          { tone: "white", text: "Mamãe e bebê" },
-          { tone: "yellow", text: "Ofertas da semana" },
-          { tone: "green", text: "Fale no WhatsApp" },
+          { src: "/v3/arasuper/balcao-mockup.webp", width: 480, height: 320, alt: "Mockup do display de balcão da Drogaria Arasuper." },
+          { src: "/v3/arasuper/status.webp", width: 480, height: 853, alt: "Status do WhatsApp: Drogaria Arasuper Betel está no Instagram." },
+          { src: "/v3/arasuper/story-branco.webp", width: 480, height: 853, alt: "Story branco: quer receber nossas ofertas no WhatsApp?" },
         ],
       },
     ],
-    tileBrand: "Drogaria Arasuper",
   },
 } as const;
 
