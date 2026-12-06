@@ -52,7 +52,7 @@ export function LoopHost({
         type="button"
         aria-pressed={paused}
         onClick={() => setPaused((p) => !p)}
-        className="absolute right-4 bottom-4 z-10 h-9 cursor-pointer rounded-full border border-line-dark bg-ink px-4 text-[13px] text-chalk [transition-property:scale,border-color] [transition-duration:.12s,.22s] hover:border-fog active:scale-[0.97]"
+        className="absolute right-3 bottom-3 z-10 h-11 min-w-11 cursor-pointer tab:right-4 tab:bottom-4 tab:h-9 rounded-full border border-line-dark bg-ink px-4 text-[13px] text-chalk [transition-property:scale,border-color] [transition-duration:.12s,.22s] hover:border-fog active:scale-[0.97]"
       >
         {paused ? resumeLabel : pauseLabel}
       </button>
