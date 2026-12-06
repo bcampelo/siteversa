@@ -21,7 +21,7 @@ export const SITE = {
   locale: "pt-BR",
   tagline: "Tecnologia, design e mídia paga sob o mesmo teto.",
   description:
-    "A Versa é uma empresa de tecnologia que une design, engenharia e mídia paga para transformar presença digital em crescimento real. Identidade visual, tráfego pago e sites que convertem.",
+    "A Versa é uma empresa de tecnologia que une design, engenharia e mídia paga para transformar presença digital em crescimento real. Identidade visual, tráfego pago, sites e software sob demanda.",
   city: "Rio Branco",
   state: "AC",
   country: "BR",

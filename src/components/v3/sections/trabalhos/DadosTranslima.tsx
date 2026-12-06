@@ -35,8 +35,10 @@ function Linha({ m, p, grande }: { m: Metrica; p: number; grande?: boolean }) {
     <div className="grid gap-1.5">
       <div className="flex items-baseline justify-between gap-3">
         <span className={cn("text-fog", grande ? "text-[15px]" : "text-[13px]")}>{m.label}</span>
-        <span className="rounded-full border border-line-dark px-2 py-0.5 text-[12px] whitespace-nowrap text-accent">
-          {m.delta}
+        <span className="rounded-full border border-line-dark px-2 py-0.5 text-[12px] whitespace-nowrap tabular-nums text-accent">
+          {m.delta.pre}
+          {(m.delta.valor * p).toFixed(m.delta.casas).replace(".", ",")}
+          {m.delta.suf}
         </span>
       </div>
       {(["antes", "agora"] as const).map((k) => {

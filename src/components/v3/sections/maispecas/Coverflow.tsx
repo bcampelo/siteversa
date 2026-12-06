@@ -223,7 +223,7 @@ export function Coverflow({
                   alt={art.alt}
                   width={720}
                   height={900}
-                  unoptimized
+                  sizes="(max-width: 640px) 240px, 320px"
                   draggable={false}
                 />
               </button>
