@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   description:
     "Criação de sites, sistemas sob medida, tráfego pago e placa NFC de avaliação para negócios de Rio Branco e do Acre.",
   alternates: { canonical: "/servicos" },
+  robots: { index: false, follow: true },
 };
 
 export default function ServicosPage() {

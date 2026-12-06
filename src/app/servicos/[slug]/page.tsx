@@ -24,6 +24,7 @@ export async function generateMetadata({
     title: s.seoTitle,
     description: s.seoDescription,
     alternates: { canonical: `/servicos/${s.slug}` },
+    robots: { index: false, follow: true },
     openGraph: { title: s.seoTitle, description: s.seoDescription },
   };
 }

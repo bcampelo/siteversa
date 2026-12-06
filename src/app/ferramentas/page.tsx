@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   description:
     "Calculadoras e diagnósticos gratuitos da Versa. Sem cadastro para ver o resultado.",
   alternates: { canonical: "/ferramentas" },
+  robots: { index: false, follow: true },
 };
 
 /**

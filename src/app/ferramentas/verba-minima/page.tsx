@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   description:
     "Descubra quanto você precisa investir por dia para a Meta conseguir otimizar a sua campanha. Grátis, sem cadastro, com a conta aberta.",
   alternates: { canonical: "/ferramentas/verba-minima" },
+  robots: { index: false, follow: true },
   openGraph: {
     title: "Sua verba de anúncio é suficiente? · Versa",
     description:

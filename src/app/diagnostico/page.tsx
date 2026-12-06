@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   description:
     "Seis perguntas e uma leitura honesta do que está travando o seu marketing. Sem ligação de vendas e sem compromisso.",
   alternates: { canonical: "/diagnostico" },
+  robots: { index: false, follow: true },
   openGraph: {
     title: "Diagnóstico gratuito · Versa",
     description:
