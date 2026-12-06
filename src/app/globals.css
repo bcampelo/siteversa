@@ -332,6 +332,11 @@
   backdrop-filter: blur(18px) saturate(140%);
   -webkit-backdrop-filter: blur(18px) saturate(140%);
   border: 1px solid color-mix(in oklab, var(--color-chalk) 9%, transparent);
+  /* Celular: nenhum blur passa de 8px */
+  @media (max-width: 760px) {
+    backdrop-filter: blur(8px) saturate(140%);
+    -webkit-backdrop-filter: blur(8px) saturate(140%);
+  }
 }
 
 @utility border-gradient {

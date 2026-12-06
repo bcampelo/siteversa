@@ -12,12 +12,11 @@ type Variant = {
   el: HTMLElement;
   mobile: boolean;
   path: SVGPathElement | null;
-  line: HTMLElement | null;
   tip: HTMLElement | null;
   end: HTMLElement | null;
   steps: HTMLElement[];
   dots: Element[];
-  /** Desktop: comprimento da linha em cada ponto. Celular: y de cada ponto, em px. */
+  /** Comprimento da linha em cada ponto. */
   marks: number[];
   measured: boolean;
   /** Comprimento total da linha (desktop). */
@@ -35,7 +34,6 @@ function collect(el: HTMLElement): Variant {
     el,
     mobile: el.dataset.rmVariant === "mob",
     path: el.querySelector<SVGPathElement>("[data-rm-path]"),
-    line: el.querySelector<HTMLElement>("[data-rm-line]"),
     tip: el.querySelector<HTMLElement>("[data-rm-tip]"),
     end: el.querySelector<HTMLElement>("[data-rm-end]"),
     steps: Array.from(el.querySelectorAll<HTMLElement>("[data-rm-step]")),
@@ -49,23 +47,19 @@ function collect(el: HTMLElement): Variant {
 }
 
 /**
- * Mede o que só dá para medir com a variante visível. No desktop, anda pela
- * linha de 4 em 4 e guarda o comprimento em que ela chega ao y de cada ponto.
- * No celular os pontos são HTML, então vale a posição real deles.
+ * Mede o que só dá para medir com a variante visível: anda pela linha de 4 em
+ * 4 e guarda o comprimento em que ela chega ao y de cada ponto. Nas duas
+ * variantes a linha é um SVG; a do celular tem `pathLength=1`, então o
+ * traço dela se mede em frações (1 = linha inteira) e não em pixels.
  */
-function measure(v: Variant, top: number, fixed: boolean) {
-  if (v.mobile) {
-    v.marks = v.dots.map((d) => {
-      const r = d.getBoundingClientRect();
-      return r.top + r.height / 2 - top;
-    });
-  } else if (v.path) {
+function measure(v: Variant, fixed: boolean) {
+  if (v.path) {
     v.length = v.path.getTotalLength();
     // Só aqui, com a variante visível: num SVG com display:none alguns motores
     // lançam erro ou devolvem 0 em getTotalLength
     if (!fixed) {
-      v.path.style.strokeDasharray = String(v.length);
-      v.path.style.strokeDashoffset = String(v.length);
+      v.path.style.strokeDasharray = v.mobile ? "1" : String(v.length);
+      v.path.style.strokeDashoffset = v.mobile ? "1" : String(v.length);
     }
     const ys = v.dots.map((d) => Number(d.getAttribute("cy")));
     v.marks = [];
@@ -89,8 +83,15 @@ function measure(v: Variant, top: number, fixed: boolean) {
  * quando a ponta passa pelo ponto dela.
  *
  * Os filhos (linha, pontos, etapas, as duas variantes) vêm prontos do
- * servidor e são achados por `data-rm-*`. Um listener de rolagem passivo e um
- * requestAnimationFrame por quadro, para as duas variantes.
+ * servidor e são achados por `data-rm-*`.
+ *
+ * Desktop: um listener de rolagem passivo e um requestAnimationFrame por
+ * quadro, sem estado do React.
+ *
+ * Celular: com `animation-timeline` o traço e a caneta são movidos só pelo
+ * CSS (roadmap.css), na thread do compositor. O JS então só acende as etapas,
+ * com um IntersectionObserver. Sem esse suporte o celular cai no mesmo laço
+ * do desktop.
  *
  * Com reduced-motion ou `?still` a rolagem não importa: tudo aceso e a ponta
  * parada no fim da linha, que é o que a referência aprovada mostra.
@@ -110,41 +111,36 @@ export function RoadmapTrail({ children }: { children: ReactNode }) {
       host.querySelectorAll<HTMLElement>("[data-rm-variant]"),
     ).map(collect);
 
-    // Sem rolagem para acompanhar a linha fica inteira (é o estilo de base).
-    // O traço do desktop é preparado em measure(), quando ele está visível.
-    if (!fixed) {
-      for (const v of variants) {
-        if (v.line) v.line.style.transform = "scaleY(0)";
-      }
-    }
+    const native =
+      !fixed &&
+      typeof CSS !== "undefined" &&
+      CSS.supports("animation-timeline: view()");
+    // Variantes que o CSS anima sozinho: o laço de rolagem não mexe nelas
+    const loop = variants.filter((v) => !(native && v.mobile));
+    const driven = variants.filter((v) => native && v.mobile);
 
     let frame = 0;
 
     const update = () => {
       frame = 0;
-      for (const v of variants) {
+      for (const v of loop) {
         const rect = v.el.getBoundingClientRect();
         // Variante escondida pelo breakpoint
         if (!rect.height) {
           v.measured = false;
           continue;
         }
-        if (!v.measured) measure(v, rect.top, fixed);
+        if (!v.measured) measure(v, fixed);
 
         const p = fixed
           ? 1
           : clamp((window.innerHeight * LEAD - rect.top) / rect.height, 0, 1);
-
-        // d é o comprimento no desktop e a altura em px no celular
-        const d = v.mobile ? p * rect.height : v.length * p;
+        const d = v.length * p;
 
         if (d !== v.last) {
           v.last = d;
-          if (v.mobile) {
-            if (!fixed && v.line) v.line.style.transform = `scaleY(${p})`;
-            if (v.tip) v.tip.style.transform = `translate(24px, ${d}px)`;
-          } else if (v.path) {
-            if (!fixed) v.path.style.strokeDashoffset = String(v.length - d);
+          if (v.path) {
+            if (!fixed) v.path.style.strokeDashoffset = String(v.mobile ? 1 - p : v.length - d);
             if (v.tip) {
               // A ponta mora dentro do palco, então usa as unidades do viewBox
               const pt = v.path.getPointAtLength(d);
@@ -171,20 +167,55 @@ export function RoadmapTrail({ children }: { children: ReactNode }) {
       if (!frame) frame = requestAnimationFrame(update);
     };
 
-    // Fonte ou largura nova mudam a posição dos pontos no celular
     const ro = new ResizeObserver(() => {
-      // A linha do desktop não muda de geometria, só a do celular precisa remedir
-      for (const v of variants) if (v.mobile) v.measured = false;
+      for (const v of loop) v.measured = false;
       request();
     });
     ro.observe(host);
 
     window.addEventListener("resize", request, { passive: true });
-    if (!fixed) window.addEventListener("scroll", request, { passive: true });
+    if (!fixed && loop.length) window.addEventListener("scroll", request, { passive: true });
     request();
+
+    // Celular com CSS de rolagem: acende cada etapa quando o ponto dela passa
+    // da linha de 62% da tela, e mantém `data-active` (will-change da caneta)
+    // só enquanto o trecho está na tela.
+    const io: IntersectionObserver[] = [];
+    for (const v of driven) {
+      const on = v.dots.map(() => false);
+      const dots = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            const i = v.dots.indexOf(e.target);
+            on[i] = e.boundingClientRect.top <= (e.rootBounds?.bottom ?? 0);
+          }
+          let lit = 0;
+          while (lit < on.length && on[lit]) lit++;
+          v.steps.forEach((s, i) => s.toggleAttribute("data-on", i < lit));
+          v.dots.forEach((s, i) => s.toggleAttribute("data-on", i < lit));
+        },
+        { rootMargin: `0px 0px -${(1 - LEAD) * 100}% 0px` },
+      );
+      v.dots.forEach((d) => dots.observe(d));
+
+      const end = new IntersectionObserver(
+        ([e]) => {
+          if (e.isIntersecting) v.end?.setAttribute("data-drawn", "");
+        },
+        { rootMargin: `0px 0px -${(1 - LEAD) * 100}% 0px` },
+      );
+      if (v.end) end.observe(v.end);
+
+      const active = new IntersectionObserver(([e]) => {
+        v.el.toggleAttribute("data-active", e.isIntersecting);
+      });
+      active.observe(v.el);
+      io.push(dots, end, active);
+    }
 
     return () => {
       ro.disconnect();
+      io.forEach((o) => o.disconnect());
       window.removeEventListener("resize", request);
       window.removeEventListener("scroll", request);
       cancelAnimationFrame(frame);

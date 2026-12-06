@@ -98,6 +98,13 @@
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
 }
+/* Celular: nenhum blur passa de 8px */
+@media (max-width: 760px) {
+  .cf-dock {
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+}
 
 .cf-btn {
   width: 40px;

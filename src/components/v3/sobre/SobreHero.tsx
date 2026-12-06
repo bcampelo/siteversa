@@ -58,7 +58,7 @@ export function SobreHero() {
             src="/v3/breno-faixa.webp"
             alt={SOBRE.portraitAlt}
             fill
-            priority
+            loading="lazy"
             quality={95}
             sizes="(min-width: 761px) 130vw, 900px"
             draggable={false}
