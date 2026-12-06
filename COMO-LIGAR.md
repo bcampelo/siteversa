@@ -43,6 +43,11 @@ Depois:
 - `NEXT_PUBLIC_GOOGLE_ADS_ID` e `NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL`:
   crie a conversão "Lead" no Google Ads e copie os dois.
 
+- `NEXT_PUBLIC_CLARITY_ID`: ID do projeto no Microsoft Clarity. Só carrega
+  depois que a pessoa aceita a medição.
+- `NEXT_PUBLIC_GSC_VERIFICATION`: código da meta tag do Search Console
+  (só o valor do `content`). Vazio desliga.
+
 ### Eventos que o site dispara
 
 | Evento | Quando | Parâmetro que importa |

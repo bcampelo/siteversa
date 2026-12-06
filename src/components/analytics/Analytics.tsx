@@ -20,11 +20,13 @@ import { captureAttribution } from "@/lib/attribution";
  *    de identificação até a pessoa aceitar.
  * 3. O pixel da Meta só sobe depois do aceite. Ele não tem consent mode
  *    equivalente, então a única forma correta é não carregar antes.
- * 4. Tudo entra como `afterInteractive`. Medição nunca disputa a primeira
+ * 4. O Microsoft Clarity segue o pixel da Meta: só sobe depois do aceite,
+ *    porque grava sessão e cookie próprio.
+ * 5. Tudo entra como `afterInteractive`. Medição nunca disputa a primeira
  *    pintura com o conteúdo.
  */
 export function Analytics() {
-  const { gtmId, ga4Id, googleAdsId, metaPixelId } = PUBLIC_ENV;
+  const { gtmId, ga4Id, googleAdsId, metaPixelId, clarityId } = PUBLIC_ENV;
   const [consent, setConsent] = useState<"pending" | "granted" | "denied">(
     "pending",
   );
@@ -64,7 +66,7 @@ export function Analytics() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  if (ANALYTICS_MODE === "off" && !metaPixelId) return null;
+  if (ANALYTICS_MODE === "off" && !metaPixelId && !clarityId) return null;
 
   return (
     <>
@@ -98,6 +100,12 @@ ${googleAdsId ? `gtag('config','${googleAdsId}');` : ""}`}
         <Script id="meta-pixel" strategy="afterInteractive">
           {`!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','${metaPixelId}');fbq('track','PageView');`}
+        </Script>
+      )}
+
+      {clarityId && consent === "granted" && (
+        <Script id="clarity" strategy="afterInteractive">
+          {`(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","${clarityId}");`}
         </Script>
       )}
     </>
