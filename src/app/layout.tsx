@@ -181,11 +181,12 @@ export default function RootLayout({
           script, tudo aparece pronto. `?still` pede o estado final sem
           animação, o mesmo que prefers-reduced-motion, e serve para print.
           `abre` liga a abertura com o Hermes (hero/Abertura.tsx): só na home,
-          sem âncora, uma vez por sessão; some sozinha em 3s se algo falhar.
+          sem âncora, uma vez por sessão. O voo tira a classe sozinho; os 8s daqui
+          só valem se o script do voo nunca rodar.
         */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){var c=document.documentElement.classList;c.add("js");var s=location.search.indexOf("still")>-1;if(s)c.add("still");try{if(!s&&location.pathname==="/"&&!location.hash&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&!sessionStorage.getItem("abertura")){sessionStorage.setItem("abertura","1");c.add("abre");setTimeout(function(){c.remove("abre")},3000)}}catch(e){}})();`,
+            __html: `(function(){var c=document.documentElement.classList;c.add("js");var s=location.search.indexOf("still")>-1;if(s)c.add("still");try{if(!s&&location.pathname==="/"&&!location.hash&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&!sessionStorage.getItem("abertura")){sessionStorage.setItem("abertura","1");c.add("abre");setTimeout(function(){c.remove("abre")},8000)}}catch(e){}})();`,
           }}
         />
       </head>
