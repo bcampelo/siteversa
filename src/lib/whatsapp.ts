@@ -1,8 +1,7 @@
 /**
  * Links de WhatsApp com origem.
  *
- * A mensagem pré-preenchida depende da seção do botão: quem vem de um
- * serviço já chega falando dele, e o resto cai na frase do cabeçalho.
+ * Todos os botões mandam a mesma mensagem pré-preenchida.
  *
  * Arquivo puro de propósito: é usado tanto em componente de servidor
  * (Footer) quanto de cliente (Header).
@@ -29,32 +28,17 @@ export type WhatsAppSource =
   | "diagnostico-quente"
   | "obrigado";
 
+/** Mensagem inicial, a mesma para todos os botões. A origem segue na medição. */
+const MENSAGEM =
+  "Olá, Breno! Vim pelo site da Versa e quero conversar sobre o meu negócio.";
+
 /**
- * Mensagem inicial por seção. Cada botão já recebe a `section` (origem) para
- * a medição, e ela escolhe a frase aqui. Os traços são para a pessoa
- * completar. Origem sem frase própria usa a do cabeçalho.
+ * Link base, sem atribuição. Seguro para renderizar no servidor. A origem
+ * não muda mais o texto; fica na assinatura para os botões e a medição.
  */
-const PADRAO =
-  "Olá, Breno! Vim pelo site da Versa. Tenho um negócio de ______ e quero ajuda com ______.";
-const SITES =
-  "Olá, Breno! Vim pelo site e preciso de um site ou sistema para ______.";
-
-const MESSAGES: Partial<Record<WhatsAppSource, string>> = {
-  header: PADRAO,
-  hero: PADRAO,
-  "servico-trafego":
-    "Olá, Breno! Vim pelo site e quero anunciar no Instagram e no Google. Meu negócio é ______.",
-  "servico-social":
-    "Olá, Breno! Vim pelo site e quero cuidar melhor do Instagram do meu negócio, que é ______.",
-  "servico-web": SITES,
-  "servico-sistema": SITES,
-  "cta-final": "Olá, Breno! Vim pelo site. Eu vendo ______.",
-};
-
-/** Link base, sem atribuição. Seguro para renderizar no servidor. */
-export function whatsappUrl(source: WhatsAppSource): string {
-  const text = MESSAGES[source] ?? PADRAO;
-  return `https://wa.me/${SITE.contact.whatsappNumber}?text=${encodeURIComponent(text)}`;
+// eslint-disable-next-line @typescript-eslint/no-unused-vars -- os botões continuam passando a origem
+export function whatsappUrl(_source: WhatsAppSource): string {
+  return `https://wa.me/${SITE.contact.whatsappNumber}?text=${encodeURIComponent(MENSAGEM)}`;
 }
 
 /**
