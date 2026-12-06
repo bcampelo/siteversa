@@ -28,7 +28,7 @@ export const HERO = {
   /** "é ninguém falar." com "ninguém" circulado à mão. */
   lastLine: { before: "é ", circled: "ninguém", after: " falar." },
   cite: "Oscar Wilde, O Retrato de Dorian Gray, 1890",
-  lede: "Social media, tráfego pago e sites para empresas de Rio Branco.",
+  lede: "Social media, tráfego pago, sites e software sob demanda para empresas de Rio Branco.",
   cta: CTA_LABEL,
   ctaNote: "a conversa é no WhatsApp",
   stageLabel:
@@ -56,38 +56,73 @@ export const SERVICOS = {
       title: "Social media",
       text: "Conteúdo com função antes da arte, para quem compra de você aqui.",
       stageLabel:
-        "Rascunho de um post do Instagram que vira a peça pronta, com a promessa na capa",
-      tag: "promessa na capa",
-      post: {
-        caption: "Abra seu Instagram. Conte os últimos 9 posts.",
-        handle: "@helloversa",
-      },
+        "Perfil de Instagram simplificado com nove posts de clientes em grade, um deles destacado",
+      tag: "cada post com uma função",
+      handle: "@helloversa",
+      bio: "Social media, tráfego e sites em Rio Branco, AC.",
+      /** Artes reais do repositório (Arasuper, Lastro, TransLima). `destaque` é o post com a nota. */
+      grade: [
+        { src: "/v3/lastro/lastro-01.webp", alt: "Post da Lastro: duas carnes, as duas importam." },
+        { src: "/v3/lastro/lastro-02.webp", alt: "Post da Lastro: olha o que tem no meio." },
+        { src: "/v3/lastro/lastro-03.webp", alt: "Post da Lastro: o segredo faz barulho." },
+        { src: "/v3/arasuper/instagram.webp", alt: "Post da Drogaria Arasuper: a farmácia está no Instagram." },
+        { src: "/v3/lastro/lastro-04.webp", alt: "Post da Lastro: ainda bem que eu vim.", destaque: true },
+        { src: "/v3/translima/reel-como-enviar.webp", alt: "Capa de Reel da TransLima: ainda não sabe como enviar?" },
+        { src: "/v3/lastro/lastro-05.webp", alt: "Post da Lastro: só mais uma." },
+        { src: "/v3/arasuper/story-branco.webp", alt: "Story da Drogaria Arasuper: quer receber nossas ofertas no WhatsApp?" },
+        { src: "/v3/lastro/lastro-06.webp", alt: "Post da Lastro: pede o teu, a batata é nossa." },
+      ],
     },
     trafego: {
       num: "02",
       title: "Tráfego pago",
       text: "Anúncio no Meta e no Google, com relatório todo mês e sem mexida diária.",
       stageLabel:
-        "Rascunho de um gráfico de anúncio que vira a peça pronta, com a curva de aprendizado da campanha subindo",
-      tag: "sem mexer todo dia",
-      chart: {
-        title: "Seu anúncio não está caro. Está recomeçando.",
-        label: "Gráfico ilustrativo de aprendizado da campanha",
+        "Painel de anúncios simplificado da TransLima Express com duas campanhas ativas, o resultado de cada uma e a linha do custo por seguidor caindo de R$ 5,47 para R$ 1,13",
+      tag: "custo caindo mês a mês",
+      painel: {
+        conta: "TransLima Express",
+        periodo: "12/nov a 5/dez",
+        colunas: { campanha: "Campanha", resultado: "Resultado", custo: "Custo por resultado" },
+        status: "Ativa",
+        /** Os números vêm de CASES.translima.dados, pelo id da métrica. */
+        linhas: [
+          { nome: "Prospecção · perfil", resultado: "seguidores", custo: "custo-seguidor", unidade: "seguidores" },
+          { nome: "Remarketing · WhatsApp", resultado: "conversas", custo: "custo-conversa", unidade: "conversas" },
+        ],
+        linha: { label: "Custo por seguidor", serie: "custo-seguidor", antesLabel: "antes", agoraLabel: "agora" },
       },
     },
     sites: {
       num: "03",
-      title: "Sites e landing pages",
-      text: "Página rápida que responde a pergunta que você digita toda semana.",
+      title: "Sites, landing pages e software sob demanda",
+      text: "Do site ao sistema sob medida, da ideia ao deploy. Software de ponta a ponta, feito para o processo da sua empresa.",
       stageLabel:
-        "Rascunho de uma página que vira a peça pronta, com um botão de WhatsApp e a mensagem que chega",
-      tag: "um botão só",
-      page: {
-        title: "A pergunta que virou página.",
-        text: "Horário, preço e endereço, respondidos antes da mensagem.",
-        button: "Falar no WhatsApp",
+        "Caminho de ponta a ponta em três passos: a tela do site da Sampaio e Gonçalves, o código de uma rota de API e a linha de deploy com o domínio no ar",
+      tag: "da ideia ao deploy",
+      passos: ["Tela", "Código", "No ar"],
+      tela: {
+        src: "/v3/sampaio/site-hero.webp",
+        alt: "Tela inicial do site da Sampaio e Gonçalves: advocacia de perto, em Sena Madureira e em todo o Acre.",
       },
-      bubble: "Oi! Vi o site de vocês.",
+      codigo: {
+        arquivo: "app/api/lead/route.ts",
+        /** Trecho simplificado da rota de captação de lead do próprio site. k = palavra-chave, s = texto, o = resto. */
+        linhas: [
+          [["o", "const schema = z.object({"]],
+          [["o", "  nome: z."], ["k", "string"], ["o", "().min(2),"]],
+          [["o", "  whatsapp: z."], ["k", "string"], ["o", "().min(8),"]],
+          [["o", "});"]],
+          [["o", ""]],
+          [["k", "export async function "], ["o", "POST(req: Request) {"]],
+          [["o", "  const corpo = "], ["k", "await "], ["o", "req.json();"]],
+          [["o", "  const dados = schema.parse(corpo);"]],
+          [["o", "  "], ["k", "await "], ["o", "salvarLead(dados);"]],
+          [["o", "  "], ["k", "return "], ["o", "Response.json({ ok: "], ["s", "true"], ["o", " });"]],
+          [["o", "}"]],
+        ],
+      },
+      deploy: { status: "No ar", dominio: "sampaioegoncalves.com.br" },
     },
   },
 } as const;
