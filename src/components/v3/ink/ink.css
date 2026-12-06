@@ -358,3 +358,114 @@
 .abre #hero * {
   animation-play-state: paused !important;
 }
+
+/* =========================================================================
+   Botão "Falar com a Versa" do cabeçalho (Header.tsx)
+   -------------------------------------------------------------------------
+   O estado vem de data-cta, nunca de montar e desmontar. Só transform,
+   opacity e filter animam. A entrada usa a curva e a duração do estado de
+   chegada (420ms, saída suave); a saída, 250ms. O espaço do botão já é
+   reservado, então os links do menu não se mexem.
+   ========================================================================= */
+
+@keyframes hcta-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.94);
+    filter: blur(4px);
+  }
+}
+@keyframes hcta-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes hcta-brilho {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.hcta {
+  transition-property: opacity, transform, filter;
+  transition-duration: 0.25s;
+  transition-timing-function: cubic-bezier(0.4, 0, 1, 1);
+}
+.hcta[data-cta="oculto"] {
+  opacity: 0;
+  transform: translateY(-6px) scale(0.94);
+  filter: blur(4px);
+  pointer-events: none;
+}
+.hcta[data-cta="visivel"] {
+  transition-duration: 0.42s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Brilho: faixa do accent em baixa opacidade, uma vez, depois da entrada */
+.hcta-brilho {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: 999px;
+  pointer-events: none;
+}
+.hcta-brilho > span {
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    100deg,
+    transparent 30%,
+    color-mix(in oklab, var(--color-accent) 35%, transparent) 50%,
+    transparent 70%
+  );
+}
+.hcta[data-brilho] .hcta-brilho > span {
+  animation: hcta-brilho 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.42s both;
+}
+
+/* Celular: sempre visível, com a mesma entrada só no primeiro carregamento.
+   Roda pelo CSS, então não espera a hidratação para aparecer. */
+@media (max-width: 760px) {
+  .hcta,
+  .hcta[data-cta] {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    pointer-events: auto;
+    animation: hcta-in 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hcta,
+  .hcta[data-cta] {
+    transform: none;
+    filter: none;
+    /* !important: o globals.css zera toda transição em movimento reduzido */
+    transition: opacity 0.15s linear !important;
+  }
+  .hcta-brilho {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 760px) {
+  .hcta,
+  .hcta[data-cta] {
+    animation: hcta-fade 0.15s linear both;
+    animation-duration: 0.15s !important;
+  }
+}
+.still .hcta,
+.still .hcta[data-cta] {
+  transition: none;
+  animation: none;
+}
+.still .hcta-brilho {
+  display: none;
+}
