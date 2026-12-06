@@ -178,10 +178,10 @@ export const CASES = {
       antesLabel: "antes",
       agoraLabel: "agora",
       metricas: [
-        { id: "seguidores", label: "Seguidores vindos do anúncio", antes: 94, agora: 322, tipo: "int", delta: "3,4x" },
-        { id: "custo-seguidor", label: "Custo por seguidor", antes: 5.47, agora: 1.13, tipo: "brl", delta: "79% mais barato", destaque: true },
-        { id: "conversas", label: "Conversas no WhatsApp", antes: 22, agora: 29, tipo: "int", delta: "+32%" },
-        { id: "custo-conversa", label: "Custo por conversa", antes: 6.0, agora: 4.45, tipo: "brl", delta: "26% mais barato" },
+        { id: "seguidores", label: "Seguidores vindos do anúncio", antes: 94, agora: 322, tipo: "int", delta: { pre: "", valor: 3.4, casas: 1, suf: "x" } },
+        { id: "custo-seguidor", label: "Custo por seguidor", antes: 5.47, agora: 1.13, tipo: "brl", delta: { pre: "", valor: 79, casas: 0, suf: "% mais barato" }, destaque: true },
+        { id: "conversas", label: "Conversas no WhatsApp", antes: 22, agora: 29, tipo: "int", delta: { pre: "+", valor: 32, casas: 0, suf: "%" } },
+        { id: "custo-conversa", label: "Custo por conversa", antes: 6.0, agora: 4.45, tipo: "brl", delta: { pre: "", valor: 26, casas: 0, suf: "% mais barato" } },
       ],
       investido: "R$ 363,47",
       fonte:
