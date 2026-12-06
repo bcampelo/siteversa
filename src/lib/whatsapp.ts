@@ -1,11 +1,8 @@
 /**
  * Links de WhatsApp com origem.
  *
- * Antes, os nove pontos de contato do site mandavam a mesma frase. O
- * comercial abria a conversa sem saber de onde a pessoa veio nem o que ela
- * estava lendo. Aqui cada origem tem a própria mensagem, então o atendimento
- * já começa no assunto certo e a origem fica registrada mesmo sem ferramenta
- * de analytics nenhuma, porque ela viaja dentro do texto.
+ * A mensagem pré-preenchida depende da seção do botão: quem vem de um
+ * serviço já chega falando dele, e o resto cai na frase do cabeçalho.
  *
  * Arquivo puro de propósito: é usado tanto em componente de servidor
  * (Footer) quanto de cliente (Header).
@@ -19,6 +16,7 @@ export type WhatsAppSource =
   | "menu-mobile"
   | "servicos"
   | "servico-design"
+  | "servico-social"
   | "servico-trafego"
   | "servico-web"
   | "servico-sistema"
@@ -31,38 +29,31 @@ export type WhatsAppSource =
   | "diagnostico-quente"
   | "obrigado";
 
-const MESSAGES: Record<WhatsAppSource, string> = {
-  header: "Olá! Vim pelo site da Versa e quero falar sobre um projeto.",
-  hero: "Olá! Vim pelo site da Versa e quero falar sobre um projeto.",
-  "menu-mobile": "Olá! Vim pelo site da Versa e quero falar sobre um projeto.",
-  servicos:
-    "Olá! Vim pelo site da Versa. Não sei bem por onde começar e queria entender qual frente resolve o meu caso.",
-  "servico-design":
-    "Olá! Vim pelo site da Versa. Quero falar sobre identidade visual e design.",
+/**
+ * Mensagem inicial por seção. Cada botão já recebe a `section` (origem) para
+ * a medição, e ela escolhe a frase aqui. Os traços são para a pessoa
+ * completar. Origem sem frase própria usa a do cabeçalho.
+ */
+const PADRAO =
+  "Olá, Breno! Vim pelo site da Versa. Tenho um negócio de ______ e quero ajuda com ______.";
+const SITES =
+  "Olá, Breno! Vim pelo site e preciso de um site ou sistema para ______.";
+
+const MESSAGES: Partial<Record<WhatsAppSource, string>> = {
+  header: PADRAO,
+  hero: PADRAO,
   "servico-trafego":
-    "Olá! Vim pelo site da Versa. Quero falar sobre gestão de tráfego pago.",
-  "servico-web":
-    "Olá! Vim pelo site da Versa. Quero falar sobre site ou landing page.",
-  "servico-sistema":
-    "Olá! Vim pelo site da Versa. Quero conversar sobre um sistema para a minha empresa.",
-  "servico-nfc":
-    "Olá! Vim pelo site da Versa. Quero saber da placa NFC de avaliação no Google.",
-  trabalhos:
-    "Olá! Vim pelo site da Versa. Vi os trabalhos de vocês e quero um resultado parecido.",
-  faq: "Olá! Vim pelo site da Versa. Fiquei com uma dúvida que não estava no FAQ.",
-  footer: "Olá! Vim pelo site da Versa e quero falar sobre um projeto.",
-  "cta-final":
-    "Olá! Vim pelo site da Versa. Li o site inteiro e quero uma análise do meu caso.",
-  "sticky-mobile": "Olá! Vim pelo site da Versa e quero falar sobre um projeto.",
-  "diagnostico-quente":
-    "Olá! Acabei de rodar o diagnóstico no site da Versa e quero falar sobre o resultado.",
-  obrigado:
-    "Olá! Preenchi o diagnóstico no site da Versa e queria adiantar a conversa.",
+    "Olá, Breno! Vim pelo site e quero anunciar no Instagram e no Google. Meu negócio é ______.",
+  "servico-social":
+    "Olá, Breno! Vim pelo site e quero cuidar melhor do Instagram do meu negócio, que é ______.",
+  "servico-web": SITES,
+  "servico-sistema": SITES,
+  "cta-final": "Olá, Breno! Vim pelo site. Eu vendo ______.",
 };
 
 /** Link base, sem atribuição. Seguro para renderizar no servidor. */
 export function whatsappUrl(source: WhatsAppSource): string {
-  const text = MESSAGES[source] ?? MESSAGES.header;
+  const text = MESSAGES[source] ?? PADRAO;
   return `https://wa.me/${SITE.contact.whatsappNumber}?text=${encodeURIComponent(text)}`;
 }
 
