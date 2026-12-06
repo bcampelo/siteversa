@@ -21,16 +21,27 @@ const COR = { claro: "var(--color-chalk)", escuro: "var(--color-ink)" } as const
 const PASSOS = [0, 8, 22, 42, 64, 82, 94, 100];
 
 export function SectionBridge({ to }: { to: keyof typeof COR }) {
-  const cor = COR[to];
-  const stops = PASSOS.map(
-    (p, i) =>
-      `color-mix(in oklab, ${cor} ${p}%, transparent) ${Math.round((i / (PASSOS.length - 1)) * 100)}%`,
-  ).join(", ");
+  const destino = COR[to];
+  const origem = COR[to === "claro" ? "escuro" : "claro"];
+  // Opaco de ponta a ponta: misturar com `transparent` compõe em sRGB sobre o
+  // fundo e passa por um cinza sujo. Aqui a mistura é toda em oklab entre os
+  // dois tokens. O primeiro passo é a origem transparente (emenda invisível) e
+  // o último é exatamente a cor da seção seguinte.
+  const stops = PASSOS.map((p, i) => {
+    const pos = Math.round((i / (PASSOS.length - 1)) * 100);
+    const cor =
+      p === 0
+        ? `color-mix(in oklab, ${origem} 0%, transparent)`
+        : p === 100
+          ? destino
+          : `color-mix(in oklab, ${destino} ${p}%, ${origem})`;
+    return `${cor} ${pos}%`;
+  }).join(", ");
 
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none relative z-[2] -mt-[100px] h-[100px] tab:-mt-[144px] tab:h-[144px]"
+      className="pointer-events-none relative z-[2] -mt-[100px] -mb-px h-[100px] tab:-mt-[144px] tab:h-[144px]"
       style={{ backgroundImage: `linear-gradient(to bottom, ${stops})` }}
     />
   );

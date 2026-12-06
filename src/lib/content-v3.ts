@@ -28,7 +28,7 @@ export const HERO = {
   /** "é ninguém falar." com "ninguém" circulado à mão. */
   lastLine: { before: "é ", circled: "ninguém", after: " falar." },
   cite: "Oscar Wilde, O Retrato de Dorian Gray, 1890",
-  lede: "Social media, tráfego pago e sites para empresas de Rio Branco.",
+  lede: "Social media, tráfego pago, sites e software sob demanda para empresas de Rio Branco.",
   cta: CTA_LABEL,
   ctaNote: "a conversa é no WhatsApp",
   stageLabel:
@@ -56,38 +56,70 @@ export const SERVICOS = {
       title: "Social media",
       text: "Conteúdo com função antes da arte, para quem compra de você aqui.",
       stageLabel:
-        "Rascunho de um post do Instagram que vira a peça pronta, com a promessa na capa",
-      tag: "promessa na capa",
-      post: {
-        caption: "Abra seu Instagram. Conte os últimos 9 posts.",
-        handle: "@helloversa",
-      },
+        "Perfil de Instagram simplificado com seis posts de hambúrguer da Lastro em grade, um deles destacado",
+      tag: "cada post com uma função",
+      handle: "@helloversa",
+      bio: "Social media, tráfego e sites em Rio Branco, AC.",
+      /** Artes reais da Lastro. `destaque` é o post com a nota. */
+      grade: [
+        { src: "/v3/lastro/lastro-01.webp", alt: "Post da Lastro: duas carnes, as duas importam." },
+        { src: "/v3/lastro/lastro-02.webp", alt: "Post da Lastro: olha o que tem no meio." },
+        { src: "/v3/lastro/lastro-03.webp", alt: "Post da Lastro: o segredo faz barulho." },
+        { src: "/v3/lastro/lastro-04.webp", alt: "Post da Lastro: ainda bem que eu vim.", destaque: true },
+        { src: "/v3/lastro/lastro-05.webp", alt: "Post da Lastro: só mais uma." },
+        { src: "/v3/lastro/lastro-06.webp", alt: "Post da Lastro: pede o teu, a batata é nossa." },
+      ],
     },
     trafego: {
       num: "02",
       title: "Tráfego pago",
       text: "Anúncio no Meta e no Google, com relatório todo mês e sem mexida diária.",
       stageLabel:
-        "Rascunho de um gráfico de anúncio que vira a peça pronta, com a curva de aprendizado da campanha subindo",
-      tag: "sem mexer todo dia",
-      chart: {
-        title: "Seu anúncio não está caro. Está recomeçando.",
-        label: "Gráfico ilustrativo de aprendizado da campanha",
+        "Painel de anúncios simplificado da TransLima Express com duas campanhas ativas, o resultado de cada uma e a linha do custo por seguidor caindo de R$ 5,47 para R$ 1,13",
+      tag: "custo caindo mês a mês",
+      painel: {
+        conta: "TransLima Express",
+        periodo: "12/nov a 5/dez",
+        colunas: { campanha: "Campanha", resultado: "Resultado", custo: "Custo por resultado" },
+        status: "Ativa",
+        /** Os números vêm de CASES.translima.dados, pelo id da métrica. */
+        linhas: [
+          { nome: "Prospecção · perfil", resultado: "seguidores", custo: "custo-seguidor", unidade: "seguidores" },
+          { nome: "Remarketing · WhatsApp", resultado: "conversas", custo: "custo-conversa", unidade: "conversas" },
+        ],
+        linha: { label: "Custo por seguidor", serie: "custo-seguidor", antesLabel: "antes", agoraLabel: "agora" },
       },
     },
     sites: {
       num: "03",
-      title: "Sites e landing pages",
-      text: "Página rápida que responde a pergunta que você digita toda semana.",
+      title: "Sites, landing pages e software sob demanda",
+      text: "Do site ao sistema sob medida, da ideia ao deploy. Software de ponta a ponta, feito para o processo da sua empresa.",
       stageLabel:
-        "Rascunho de uma página que vira a peça pronta, com um botão de WhatsApp e a mensagem que chega",
-      tag: "um botão só",
-      page: {
-        title: "A pergunta que virou página.",
-        text: "Horário, preço e endereço, respondidos antes da mensagem.",
-        button: "Falar no WhatsApp",
+        "Caminho de ponta a ponta em três passos: a tela do site da Sampaio e Gonçalves, o código de uma rota de API e a linha de deploy com o domínio no ar",
+      tag: "da ideia ao deploy",
+      passos: ["Tela", "Código", "No ar"],
+      tela: {
+        src: "/v3/sampaio/site-hero.webp",
+        alt: "Tela inicial do site da Sampaio e Gonçalves: advocacia de perto, em Sena Madureira e em todo o Acre.",
       },
-      bubble: "Oi! Vi o site de vocês.",
+      codigo: {
+        arquivo: "app/api/lead/route.ts",
+        /** Trecho simplificado da rota de captação de lead do próprio site. k = palavra-chave, s = texto, o = resto. */
+        linhas: [
+          [["o", "const schema = z.object({"]],
+          [["o", "  nome: z."], ["k", "string"], ["o", "().min(2),"]],
+          [["o", "  whatsapp: z."], ["k", "string"], ["o", "().min(8),"]],
+          [["o", "});"]],
+          [["o", ""]],
+          [["k", "export async function "], ["o", "POST(req: Request) {"]],
+          [["o", "  const corpo = "], ["k", "await "], ["o", "req.json();"]],
+          [["o", "  const dados = schema.parse(corpo);"]],
+          [["o", "  "], ["k", "await "], ["o", "salvarLead(dados);"]],
+          [["o", "  "], ["k", "return "], ["o", "Response.json({ ok: "], ["s", "true"], ["o", " });"]],
+          [["o", "}"]],
+        ],
+      },
+      deploy: { status: "No ar", dominio: "sampaioegoncalves.com.br" },
     },
   },
 } as const;
@@ -131,28 +163,47 @@ export const CASES = {
   translima: {
     name: "TransLima Express",
     description:
-      "Tráfego pago no Meta, um anúncio para cada momento do cliente.",
+      "Tráfego pago no Meta: o seguidor do anúncio saiu de R$ 5,47 para R$ 1,13.",
     stageLabel:
-      "Três slides do case da TransLima Express com a estratégia e os números da conta, ao lado do Atlas de mármore",
+      "Painel do case da TransLima Express: seguidores vindos do anúncio, custo por seguidor e conversas no WhatsApp, antes e agora, ao lado das capas de dois Reels",
     statueAlt: "Atlas de mármore carregando uma caixa de papelão",
     note: "a carga é o cliente",
     /**
-     * Slides reais do case (1080x1350, reduzidos para 600x750). Esquerda e
-     * direita abrem em leque; o do meio, com os números, é o principal.
+     * Números do relatório de fechamento (painel da Meta). Não arredondar nem
+     * recalcular: o Breno assina o relatório. Outros blocos da home (painel
+     * de anúncios de Serviços) leem daqui.
      */
-    slides: {
-      left: {
-        src: "/v3/translima/case-02.webp",
-        alt: "Slide: quem vê o anúncio hoje quase nunca tem algo para enviar hoje.",
-      },
-      right: {
-        src: "/v3/translima/case-04.webp",
-        alt: "Slide: para quem já conhece, um anúncio com botão de WhatsApp. As conversas começaram a chegar pelo botão.",
-      },
-      center: {
-        src: "/v3/translima/case-03.webp",
-        alt: "Slide: para quem ainda não precisa, o anúncio leva ao perfil. 42.783 pessoas alcançadas no último mês, 210 mil visualizações do vídeo e mais 847 seguidores desde agosto.",
-      },
+    dados: {
+      titulo: "Antes e agora",
+      antesLabel: "antes",
+      agoraLabel: "agora",
+      metricas: [
+        { id: "seguidores", label: "Seguidores vindos do anúncio", antes: 94, agora: 322, tipo: "int", delta: "3,4x" },
+        { id: "custo-seguidor", label: "Custo por seguidor", antes: 5.47, agora: 1.13, tipo: "brl", delta: "79% mais barato", destaque: true },
+        { id: "conversas", label: "Conversas no WhatsApp", antes: 22, agora: 29, tipo: "int", delta: "+32%" },
+        { id: "custo-conversa", label: "Custo por conversa", antes: 6.0, agora: 4.45, tipo: "brl", delta: "26% mais barato" },
+      ],
+      investido: "R$ 363,47",
+      fonte:
+        "Fonte: relatório de fechamento, painel da Meta. 12/nov a 5/dez de 2026, contra 12/out a 11/nov. Investido no período: R$ 363,47.",
+    },
+    /** Capas dos dois Reels que mais renderam. Sem player: só imagem e número. */
+    reels: {
+      legenda: "visualizações no Instagram da TransLima",
+      sufixo: "mil",
+      itens: [
+        {
+          src: "/v3/translima/reel-como-enviar.webp",
+          alt: "Capa do Reel \"Ainda não sabe como enviar pela Trans Lima?\", com uma atendente sorrindo na frente do balcão da loja.",
+          views: 214,
+        },
+        {
+          src: "/v3/translima/reel-jurua.webp",
+          alt: "Capa do Reel \"De Rio Branco ao Juruá, a melhor é a Trans Lima\", com a atendente preenchendo uma etiqueta de encomenda.",
+          views: 65,
+          nota: "252 seguidores com este vídeo",
+        },
+      ],
     },
   },
   arasuper: {
@@ -176,10 +227,8 @@ export const CASES = {
         marginTop: 0,
         reverse: false,
         tiles: [
-          { src: "/v3/arasuper/story-branco.webp", width: 480, height: 853, alt: "Story branco: quer receber nossas ofertas no WhatsApp?" },
-          { src: "/v3/arasuper/balcao-loja.webp", width: 480, height: 322, alt: "Display de balcão com dois QR codes sobre o balcão da farmácia." },
-          { src: "/v3/arasuper/instagram.webp", width: 480, height: 600, alt: "Arte: Drogaria Arasuper Betel está no Instagram, com QR code." },
-        ],
+            { src: "/v3/arasuper/balcao-loja.webp", width: 480, height: 322, alt: "Display de balcão com dois QR codes sobre o balcão da farmácia." },
+          ],
       },
       {
         marginTop: -120,
@@ -196,8 +245,7 @@ export const CASES = {
         tiles: [
           { src: "/v3/arasuper/balcao-mockup.webp", width: 480, height: 320, alt: "Mockup do display de balcão da Drogaria Arasuper." },
           { src: "/v3/arasuper/status.webp", width: 480, height: 853, alt: "Status do WhatsApp: Drogaria Arasuper Betel está no Instagram." },
-          { src: "/v3/arasuper/story-branco.webp", width: 480, height: 853, alt: "Story branco: quer receber nossas ofertas no WhatsApp?" },
-        ],
+          ],
       },
     ],
   },

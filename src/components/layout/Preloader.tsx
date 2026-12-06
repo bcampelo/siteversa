@@ -22,7 +22,7 @@ export function Preloader() {
       aria-hidden
     >
       <div
-        className="halo pointer-events-none absolute left-1/2 top-1/2 size-[46rem] max-w-[130vw] -translate-x-1/2 -translate-y-1/2 opacity-50 blur-2xl"
+        className="halo pointer-events-none absolute left-1/2 top-1/2 size-[46rem] max-w-[130vw] -translate-x-1/2 -translate-y-1/2 opacity-50 blur-2xl max-tab:blur-sm"
         aria-hidden
       />
 

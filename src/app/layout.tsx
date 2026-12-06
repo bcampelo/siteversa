@@ -68,7 +68,7 @@ const sourceSerif = Source_Serif_4({
 
 const TITLE = "Versa | Agência de marketing digital em Rio Branco, AC";
 const DESCRIPTION =
-  "Social media, tráfego pago e sites para empresas de Rio Branco e do Acre, com conversa direta pelo WhatsApp.";
+  "Social media, tráfego pago, sites e software sob demanda para empresas de Rio Branco e do Acre, com conversa direta pelo WhatsApp.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -142,12 +142,19 @@ const jsonLd = {
     "Meta Ads",
     "Google Ads",
     "Criação de sites",
+    "Landing pages",
+    "Software sob demanda",
     "Design gráfico",
   ],
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: "Serviços Versa",
-    itemListElement: ["Social media", "Gestão de tráfego pago", "Criação de sites"].map(
+    itemListElement: [
+      "Social media",
+      "Gestão de tráfego pago",
+      "Sites e landing pages",
+      "Software sob demanda",
+    ].map(
       (name) => ({
         "@type": "Offer",
         itemOffered: { "@type": "Service", name },

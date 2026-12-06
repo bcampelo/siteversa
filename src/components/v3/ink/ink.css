@@ -242,14 +242,25 @@
   }
 
   /* -- Colunas da Arasuper: laço contínuo de 30s -------------------------- */
+  /* Nasce pausado e o LoopHost põe data-run quando 25% do palco está na tela
+     (qualquer dispositivo). Sem JS a classe `js` não existe e nada anima. */
   .js:not(.still) .loop-col {
-    animation: colup 30s linear infinite;
+    animation: colup 30s linear infinite paused;
   }
   .js:not(.still) .loop-col.rev {
     animation-direction: reverse;
   }
-  .js:not(.still) .loop-host:hover .loop-col,
-  .js:not(.still) .loop-host:focus-within .loop-col,
+  .js:not(.still) .loop-host[data-run="true"] .loop-col {
+    animation-play-state: running;
+  }
+  /* Pausar por hover só onde existe hover de verdade: no toque o :hover fica
+     grudado depois do primeiro toque e parava o laço para sempre */
+  @media (hover: hover) {
+    .js:not(.still) .loop-host:hover .loop-col {
+      animation-play-state: paused;
+    }
+  }
+  .js:not(.still) .loop-host:has(:focus-visible) .loop-col,
   .js:not(.still) .loop-host[data-paused="true"] .loop-col {
     animation-play-state: paused;
   }

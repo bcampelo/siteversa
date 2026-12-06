@@ -22,24 +22,11 @@
   stroke-linecap: round;
 }
 
-/* Ponto de cada etapa (SVG no desktop, span no celular) */
+/* Ponto de cada etapa (círculo SVG nas duas variantes) */
 .rm-dot {
   fill: var(--color-brand);
   stroke: var(--color-brand);
   stroke-width: 1.5;
-}
-.rm-mdot {
-  background: var(--color-brand);
-  border: 1.5px solid var(--color-brand);
-}
-
-/* Linha do celular: a guia é uma borda pontilhada, a tinta cresce em scaleY */
-.rm-mguide {
-  border-left: 2px dotted var(--color-line-light);
-}
-.rm-mline {
-  background: var(--color-brand);
-  transform-origin: top;
 }
 
 /* Ponta da caneta. Só aparece depois que o JS a posiciona (data-live). */
@@ -50,7 +37,10 @@
   display: none;
   margin: -40px 0 0 -4px;
   pointer-events: none;
-  will-change: transform;
+}
+/* will-change só enquanto o trecho está na tela (data-active vem do RoadmapTrail) */
+[data-active] .rm-tip {
+  will-change: transform, offset-distance;
 }
 .rm-tip[data-live] {
   display: block;
@@ -75,21 +65,14 @@
     opacity: 1;
   }
 
-  .js:not(.still) .rm-dot,
-  .js:not(.still) .rm-mdot {
+  .js:not(.still) .rm-dot {
     transition:
       fill 0.3s ease,
-      background-color 0.3s ease,
-      border-color 0.3s ease,
       stroke 0.3s ease;
   }
   .js:not(.still) .rm-dot:not([data-on]) {
     fill: var(--color-chalk);
     stroke: var(--color-ink);
-  }
-  .js:not(.still) .rm-mdot:not([data-on]) {
-    background: var(--color-chalk);
-    border-color: var(--color-ink);
   }
 
   /* O ícone se desenha quando a etapa acende. Não usa [data-drawn]: quem
@@ -101,5 +84,53 @@
   .js:not(.still) .rm-step[data-on] .pen.dashed {
     animation: rise var(--dur, 1s) cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0.15s)
       forwards;
+  }
+}
+
+/* =========================================================================
+   Celular com animação por rolagem
+   -------------------------------------------------------------------------
+   O traço e a caneta andam pelo CSS, presos à posição do bloco na tela
+   (view-timeline). Nada de JS por quadro e nada de estado do React.
+
+   A janela vai de "topo do bloco a 62% da tela" (o mesmo LEAD do
+   RoadmapTrail) até "fim do bloco a 62% da tela". Sem suporte, ou com
+   reduced-motion e `?still`, esta regra não vale e o RoadmapTrail assume.
+   ========================================================================= */
+@keyframes rm-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes rm-pen {
+  to {
+    offset-distance: 100%;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .js:not(.still) .rm-mob {
+      view-timeline: --rm block;
+    }
+    .js:not(.still) .rm-mob .rm-line {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      animation: rm-draw linear both;
+      animation-timeline: --rm;
+      animation-range: cover 38vh cover calc(100% - 62vh);
+    }
+    .js:not(.still) .rm-mob .rm-tip {
+      display: block;
+      margin: 0;
+      offset-path: var(--rm-path);
+      offset-rotate: 0deg;
+      /* a ponta do grafite, no canto de baixo à esquerda do desenho de 44px */
+      offset-anchor: 4px 40px;
+      offset-distance: 0%;
+      animation: rm-pen linear both;
+      animation-timeline: --rm;
+      animation-range: cover 38vh cover calc(100% - 62vh);
+    }
   }
 }

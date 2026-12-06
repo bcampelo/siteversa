@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { Hand, ScaleBox } from "@/components/v3/ink";
 import { ROADMAP } from "@/lib/content-v3";
 import { StepIcon } from "./icons";
@@ -20,6 +21,23 @@ const DOTS = [
   [440, 990],
   [680, 1210],
 ] as const;
+
+/**
+ * Celular. O ponto de cada etapa fica 121px abaixo do topo dela (altura do
+ * ícone, do número e meio título) e as etapas têm altura fixa, então a curva
+ * é uma sequência de S de ponto a ponto: a cada etapa ela sai da vertical,
+ * vai para um lado, cruza o eixo e volta.
+ */
+const STEP_H = 300;
+const DOT_Y = 121;
+const MOB_DOTS = ROADMAP.steps.map((_, i) => DOT_Y + i * STEP_H);
+const MOB_H = STEP_H * ROADMAP.steps.length;
+const MOB_PATH =
+  `M24 ${DOT_Y} ` +
+  MOB_DOTS.slice(1)
+    .map((y) => `C 2 ${y - 200}, 46 ${y - 100}, 24 ${y}`)
+    .join(" ") +
+  ` C 4 ${MOB_H - 100}, 40 ${MOB_H - 60}, 24 ${MOB_H - 20}`;
 
 type Step = (typeof ROADMAP.steps)[number];
 
@@ -124,26 +142,34 @@ export function Roadmap() {
         </ScaleBox>
       </div>
 
-      {/* Celular: linha vertical à esquerda (x 24), etapas à direita, sem ScaleBox */}
-      <div data-rm-variant="mob" className="relative tab:hidden">
-        <div
-          className="rm-mguide pointer-events-none absolute top-0 bottom-0 left-[23px]"
+      {/*
+        Celular: o mesmo S suave do desktop, numa calha de 48px à esquerda. Cada
+        etapa tem altura fixa (STEP_H) para a curva, os pontos e a caneta
+        ficarem em pixels exatos, sem ScaleBox. A caneta e o traço são
+        movidos pela rolagem em CSS (roadmap.css); o RoadmapTrail só entra se o
+        navegador não tiver animation-timeline.
+      */}
+      <div
+        data-rm-variant="mob"
+        className="rm-mob relative tab:hidden"
+        style={{ "--rm-path": `path("${MOB_PATH}")` } as CSSProperties}
+      >
+        <svg
+          className="pointer-events-none absolute top-0 left-0 overflow-visible"
+          width={48}
+          height={MOB_H}
+          viewBox={`0 0 48 ${MOB_H}`}
           aria-hidden="true"
-        />
-        <div
-          data-rm-line=""
-          className="rm-mline pointer-events-none absolute top-0 bottom-0 left-[22.5px] w-[3px]"
-          aria-hidden="true"
-        />
-        <ol>
+        >
+          <path d={MOB_PATH} className="rm-guide" />
+          <path d={MOB_PATH} className="rm-line" data-rm-path="" pathLength={1} />
+          {MOB_DOTS.map((cy) => (
+            <circle key={cy} className="rm-dot" data-rm-dot="" cx={24} cy={cy} r={9} />
+          ))}
+        </svg>
+        <ol role="list">
           {ROADMAP.steps.map((s, i) => (
-            <li key={s.num} data-rm-step="" className="rm-step relative pb-14 pl-14">
-              {/* Na altura do título: 56 (ícone) + 20 + 30 (número) + 4 + metade do título, menos o raio */}
-              <span
-                data-rm-dot=""
-                className="rm-mdot absolute top-[121px] left-[15px] z-[1] block h-[18px] w-[18px] rounded-full"
-                aria-hidden="true"
-              />
+            <li key={s.num} data-rm-step="" className="rm-step relative pl-14" style={{ height: STEP_H }}>
               <StepBody step={s} index={i} align="left" />
             </li>
           ))}

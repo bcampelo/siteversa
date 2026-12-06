@@ -26,10 +26,15 @@ const FADE_LATERAL_MOBILE =
 /** No celular a foto fica no topo e o fade desce até o fundo. */
 const FADE_VERTICAL =
   "linear-gradient(to bottom, transparent 0%, transparent 52%, var(--color-ink) 100%)";
-const FADE_TOPO =
-  "linear-gradient(to bottom, var(--color-ink) 0%, transparent 100%)";
-const FADE_BASE =
-  "linear-gradient(to top, var(--color-ink) 0%, transparent 100%)";
+/**
+ * Topo e base com curva em S: a ponte que vem de "Como trabalhamos" chega
+ * plana em ink, e uma rampa linear logo depois faz o olho ver uma emenda.
+ */
+const CURVA = [100, 98, 92, 82, 66, 46, 28, 13, 4, 0];
+const rampa = (dir: "bottom" | "top") =>
+  `linear-gradient(to ${dir}, ${CURVA.map((p, i) => `${ink(p)} ${Math.round((i / (CURVA.length - 1)) * 100)}%`).join(", ")})`;
+const FADE_TOPO = rampa("bottom");
+const FADE_BASE = rampa("top");
 
 /**
  * Abertura da seção Sobre da home: faixa de largura total com a foto da
@@ -53,7 +58,7 @@ export function SobreHero() {
             src="/v3/breno-faixa.webp"
             alt={SOBRE.portraitAlt}
             fill
-            priority
+            loading="lazy"
             quality={95}
             sizes="(min-width: 761px) 130vw, 900px"
             draggable={false}
@@ -73,7 +78,7 @@ export function SobreHero() {
         />
         <div
           aria-hidden="true"
-          className="absolute -inset-x-px -top-px h-32 max-tab:h-20"
+          className="absolute -inset-x-px -top-px h-32 max-tab:h-24"
           style={{ backgroundImage: FADE_TOPO }}
         />
         <div

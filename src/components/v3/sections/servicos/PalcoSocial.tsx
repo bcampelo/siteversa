@@ -1,76 +1,52 @@
-import {
-  Burst,
-  Engraving,
-  Hand,
-  Pen,
-  PenRect,
-  cssVars,
-} from "@/components/v3/ink";
+import Image from "next/image";
+import { VersaMark } from "@/components/brand/VersaMark";
+import { Hand, Pen, cssVars } from "@/components/v3/ink";
 import { SERVICOS } from "@/lib/content-v3";
+import { cn } from "@/lib/utils";
 import { Palco, camada, viewBox } from "./Palco";
 
-const { post, tag, stageLabel } = SERVICOS.items.social;
+const { handle, bio, grade, tag, stageLabel } = SERVICOS.items.social;
 
+/**
+ * Perfil de Instagram simplificado: cabeçalho com @ e bio, e a grade 3x2 com
+ * artes reais da Lastro. Sem número de seguidores. Um post da grade sobe e
+ * ganha a nota à mão. As imagens são miniaturas de 108px, daí o `sizes`.
+ */
 export function PalcoSocial() {
   return (
     <Palco label={stageLabel}>
-      <svg className={`sk ${camada}`} viewBox={viewBox} aria-hidden="true">
-        <PenRect x={188} y={34} w={240} h={266} rx={14} tone="fog" delay={0.1} />
-        <Pen d="M198 44 L418 210 M418 44 L198 210" tone="fog" delay={0.35} />
-        <Pen
-          d="M206 222 q 12 -6 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0 M206 246 q 12 -6 24 0 t 24 0 t 24 0 t 24 0"
-          delay={0.6}
-        />
-        <Pen d="M198 284 H270" tone="fog" delay={0.8} />
-      </svg>
-      <svg
-        className={`${camada} pointer-events-none z-[2]`}
-        viewBox={viewBox}
-        aria-hidden="true"
-      >
-        <Pen
-          d="M470 150 C 450 170, 420 200, 372 222 M372 222 L 384 212 M372 222 L 386 226"
-          delay={0.9}
-        />
-      </svg>
-      <Burst
-        viewBox={viewBox}
-        cx={308}
-        cy={150}
-        r={150}
-        n={60}
-        min={10}
-        max={60}
-        seed={11}
-        opacity={0.5}
-        delay={1.1}
-        dur={1.4}
-        style={{ inset: 0, width: "100%", height: "100%" }}
-      />
       <div
-        className="final absolute top-[34px] left-1/2 -ml-[120px] w-[240px] rounded-[14px] border border-line-dark bg-ink p-2"
-        style={cssVars({ "--d": "1.2s" })}
+        className="final absolute inset-7 grid grid-cols-[170px_auto] justify-between gap-6 rounded-[14px] border border-line-dark bg-ink p-5"
+        style={cssVars({ "--d": "0.3s" })}
       >
-        {/* Miniatura gravada em branco; o alfa já vem assado, sem filter */}
-        <div className="h-[164px] overflow-hidden rounded-[9px] bg-ink">
-          <Engraving
-            src="/v3/post-hermes.webp"
-            alt=""
-            width={224}
-            height={164}
-            enter={false}
-            className="block h-full w-full"
-          />
+        <div className="flex flex-col gap-3 pt-1">
+          <span className="grid size-[56px] place-items-center rounded-full border border-line-dark bg-ink-3">
+            <VersaMark className="h-7 w-7" />
+          </span>
+          <b className="font-display text-[19px] leading-none font-medium tracking-[-0.02em]">{handle}</b>
+          <p className="text-[13px] leading-[1.45] text-fog">{bio}</p>
         </div>
-        <b className="block px-1 pt-3 font-display text-[19px] leading-[1.08] font-medium tracking-[-0.02em]">
-          {post.caption}
-        </b>
-        <div className="px-1 pt-2 text-[13px] text-fog">{post.handle}</div>
+        <div className="grid aspect-[3/2] w-[312px] grid-cols-3 grid-rows-2 gap-1 self-center">
+          {grade.map((g) => {
+            const destaque = "destaque" in g;
+            return (
+              <div
+                key={g.src}
+                className={cn(
+                  "relative size-full overflow-hidden bg-ink-3",
+                  destaque && "z-[1] scale-[1.12] rounded-[4px] shadow-[0_0_0_2px_var(--color-accent),0_12px_28px_-8px_var(--color-ink)]",
+                )}
+              >
+                <Image src={g.src} alt={g.alt} fill sizes="108px" className="object-cover object-top" />
+              </div>
+            );
+          })}
+        </div>
       </div>
-      <Hand
-        delay={1}
-        className="absolute top-[96px] left-[448px] z-[2] text-[24px]"
-      >
+      <svg className={`${camada} pointer-events-none z-[2]`} viewBox={viewBox} aria-hidden="true">
+        <Pen d="M150 276 C 190 280, 236 262, 262 226 M262 226 L 252 232 M262 226 L 262 238" delay={1.2} />
+      </svg>
+      <Hand delay={1.1} rotate={-4} className="absolute top-[250px] left-[44px] z-[2] w-[112px] text-[22px] leading-[1]">
         {tag}
       </Hand>
     </Palco>
