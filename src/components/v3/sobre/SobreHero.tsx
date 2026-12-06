@@ -50,7 +50,7 @@ export function SobreHero() {
     <section className="relative isolate overflow-clip max-tab:pb-16 tab:flex tab:min-h-[max(720px,42vw)] tab:items-center tab:py-28">
       <div className="relative -z-10 aspect-[2576/1716] overflow-hidden tab:absolute tab:inset-0 tab:aspect-auto">
         {/* A escala cresce a partir do rosto, não do centro, para ele não sair do quadro */}
-        <div className="absolute -inset-px tab:origin-[73%_50%] tab:scale-[1.3] min-[1600px]:scale-[1.15]">
+        <div className="absolute inset-0 tab:-inset-px tab:origin-[73%_50%] tab:scale-[1.3] min-[1600px]:scale-[1.15]">
           <Image
             src="/v3/breno-faixa.webp"
             alt={SOBRE.portraitAlt}

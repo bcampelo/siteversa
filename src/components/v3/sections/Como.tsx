@@ -43,7 +43,7 @@ export function Como() {
             alt={ROADMAP.handAlt}
             width={480}
             height={580}
-            className="absolute top-[-100px] right-[-60px] h-[580px] w-[480px] max-tab:top-[-20px] max-tab:right-[-20px] max-tab:h-[314px] max-tab:w-[260px] max-tab:opacity-60"
+            className="absolute top-[-100px] right-[-60px] h-[580px] w-[480px] max-tab:top-[-20px] max-tab:right-0 max-tab:h-[290px] max-tab:w-[240px] max-tab:opacity-60"
           />
         </Parallax>
       </DrawGroup>
