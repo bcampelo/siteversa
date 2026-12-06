@@ -63,10 +63,10 @@ export function Hero() {
             <h1 className="max-w-[13ch] font-display text-[46px] leading-none font-medium tracking-[-0.04em] text-balance [overflow-wrap:break-word] max-tab:min-w-0 tab:text-[64px] tab:leading-[0.98] desk:text-[80px]">
               <span className="settle block" style={settle(0.1)}>
                 {HERO.lines[0]}
-              </span>
+              </span>{" "}
               <span className="settle block" style={settle(0.16)}>
                 {HERO.lines[1]}
-              </span>
+              </span>{" "}
               <span className="settle block" style={settle(0.22)}>
                 {HERO.lastLine.before}
                 <span className="relative inline-block">

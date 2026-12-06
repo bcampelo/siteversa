@@ -100,7 +100,7 @@ export function SobreHero() {
           <RevealTitle className="mt-6 font-display text-[64px] leading-[0.92] font-medium tracking-[-0.05em] [overflow-wrap:break-word] tab:text-[88px] desk:text-[112px]">
             <span className="block tab:whitespace-nowrap">
               {SOBRE.title[0]}
-            </span>
+            </span>{" "}
             <span className="block tab:whitespace-nowrap">
               {SOBRE.title[1]}
             </span>
