@@ -8,8 +8,8 @@ import { Palco, camada, viewBox } from "./Palco";
 const { handle, bio, grade, tag, stageLabel } = SERVICOS.items.social;
 
 /**
- * Perfil de Instagram simplificado: cabeçalho com @ e bio, e a grade 3x3 com
- * artes reais de clientes. Sem número de seguidores. Um post da grade sobe e
+ * Perfil de Instagram simplificado: cabeçalho com @ e bio, e a grade 3x2 com
+ * artes reais da Lastro. Sem número de seguidores. Um post da grade sobe e
  * ganha a nota à mão. As imagens são miniaturas de 108px, daí o `sizes`.
  */
 export function PalcoSocial() {
@@ -26,7 +26,7 @@ export function PalcoSocial() {
           <b className="font-display text-[19px] leading-none font-medium tracking-[-0.02em]">{handle}</b>
           <p className="text-[13px] leading-[1.45] text-fog">{bio}</p>
         </div>
-        <div className="grid aspect-square h-full grid-cols-3 grid-rows-3 gap-1">
+        <div className="grid aspect-[3/2] w-[312px] grid-cols-3 grid-rows-2 gap-1 self-center">
           {grade.map((g) => {
             const destaque = "destaque" in g;
             return (

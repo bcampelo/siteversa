@@ -56,20 +56,17 @@ export const SERVICOS = {
       title: "Social media",
       text: "Conteúdo com função antes da arte, para quem compra de você aqui.",
       stageLabel:
-        "Perfil de Instagram simplificado com nove posts de clientes em grade, um deles destacado",
+        "Perfil de Instagram simplificado com seis posts de hambúrguer da Lastro em grade, um deles destacado",
       tag: "cada post com uma função",
       handle: "@helloversa",
       bio: "Social media, tráfego e sites em Rio Branco, AC.",
-      /** Artes reais do repositório (Arasuper, Lastro, TransLima). `destaque` é o post com a nota. */
+      /** Artes reais da Lastro. `destaque` é o post com a nota. */
       grade: [
         { src: "/v3/lastro/lastro-01.webp", alt: "Post da Lastro: duas carnes, as duas importam." },
         { src: "/v3/lastro/lastro-02.webp", alt: "Post da Lastro: olha o que tem no meio." },
         { src: "/v3/lastro/lastro-03.webp", alt: "Post da Lastro: o segredo faz barulho." },
-        { src: "/v3/arasuper/instagram.webp", alt: "Post da Drogaria Arasuper: a farmácia está no Instagram." },
         { src: "/v3/lastro/lastro-04.webp", alt: "Post da Lastro: ainda bem que eu vim.", destaque: true },
-        { src: "/v3/translima/reel-como-enviar.webp", alt: "Capa de Reel da TransLima: ainda não sabe como enviar?" },
         { src: "/v3/lastro/lastro-05.webp", alt: "Post da Lastro: só mais uma." },
-        { src: "/v3/arasuper/story-branco.webp", alt: "Story da Drogaria Arasuper: quer receber nossas ofertas no WhatsApp?" },
         { src: "/v3/lastro/lastro-06.webp", alt: "Post da Lastro: pede o teu, a batata é nossa." },
       ],
     },
@@ -230,10 +227,8 @@ export const CASES = {
         marginTop: 0,
         reverse: false,
         tiles: [
-          { src: "/v3/arasuper/story-branco.webp", width: 480, height: 853, alt: "Story branco: quer receber nossas ofertas no WhatsApp?" },
-          { src: "/v3/arasuper/balcao-loja.webp", width: 480, height: 322, alt: "Display de balcão com dois QR codes sobre o balcão da farmácia." },
-          { src: "/v3/arasuper/instagram.webp", width: 480, height: 600, alt: "Arte: Drogaria Arasuper Betel está no Instagram, com QR code." },
-        ],
+            { src: "/v3/arasuper/balcao-loja.webp", width: 480, height: 322, alt: "Display de balcão com dois QR codes sobre o balcão da farmácia." },
+          ],
       },
       {
         marginTop: -120,
@@ -250,8 +245,7 @@ export const CASES = {
         tiles: [
           { src: "/v3/arasuper/balcao-mockup.webp", width: 480, height: 320, alt: "Mockup do display de balcão da Drogaria Arasuper." },
           { src: "/v3/arasuper/status.webp", width: 480, height: 853, alt: "Status do WhatsApp: Drogaria Arasuper Betel está no Instagram." },
-          { src: "/v3/arasuper/story-branco.webp", width: 480, height: 853, alt: "Story branco: quer receber nossas ofertas no WhatsApp?" },
-        ],
+          ],
       },
     ],
   },
