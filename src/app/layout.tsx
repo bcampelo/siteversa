@@ -65,9 +65,9 @@ const sourceSerif = Source_Serif_4({
   preload: false,
 });
 
-const TITLE = "Versa | Agência de marketing digital em Rio Branco, AC";
+const TITLE = "Versa | Agência de marketing digital no Acre";
 const DESCRIPTION =
-  "Social media, tráfego pago, sites e software sob demanda para empresas de Rio Branco e do Acre, com conversa direta pelo WhatsApp.";
+  "Social media, tráfego pago, sites e software sob demanda para empresas de todo o Acre, com conversa direta pelo WhatsApp.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),

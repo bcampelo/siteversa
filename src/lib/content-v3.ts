@@ -28,7 +28,7 @@ export const HERO = {
   /** "é ninguém falar." com "ninguém" circulado à mão. */
   lastLine: { before: "é ", circled: "ninguém", after: " falar." },
   cite: "Oscar Wilde, O Retrato de Dorian Gray, 1890",
-  lede: "Social media, tráfego pago, sites e software sob demanda para empresas de Rio Branco.",
+  lede: "Social media, tráfego pago, sites e software sob demanda para empresas do Acre.",
   cta: CTA_LABEL,
   ctaNote: "a conversa é no WhatsApp",
   stageLabel:
@@ -59,7 +59,7 @@ export const SERVICOS = {
         "Perfil de Instagram simplificado com seis posts de hambúrguer da Lastro em grade, um deles destacado",
       tag: "cada post com uma função",
       handle: "@helloversa",
-      bio: "Social media, tráfego e sites em Rio Branco, AC.",
+      bio: "Social media, tráfego e sites no Acre.",
       /** Artes reais da Lastro. `destaque` é o post com a nota. */
       grade: [
         { src: "/v3/lastro/lastro-01.webp", alt: "Post da Lastro: duas carnes, as duas importam." },
