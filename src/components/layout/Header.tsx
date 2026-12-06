@@ -127,7 +127,7 @@ export function Header() {
 
         <nav
           aria-label="Principal"
-          className="flex items-center gap-10 max-tab:gap-0"
+          className="flex items-center gap-10 max-tab:gap-0 max-desk:gap-6"
         >
           {SITE.nav.map((item) => (
             <TrackedLink
