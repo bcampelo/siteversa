@@ -60,7 +60,7 @@ export function Hero() {
         {/* A referência nasce desenhada: data-drawn no HTML do servidor começa o desenho na primeira pintura, sem esperar hidratar */}
         <div data-draw="" data-drawn="" className="relative tab:min-h-[800px]">
           <div className="wrap relative z-[2] pt-[120px] tab:pt-[200px] desk:pt-[232px]">
-            <h1 className="max-w-[13ch] font-display text-[46px] leading-none font-medium tracking-[-0.04em] text-balance [overflow-wrap:break-word] max-tab:min-w-0 tab:text-[64px] tab:leading-[0.98] desk:text-[80px]">
+            <h1 className="max-w-[13ch] font-display text-[46px] leading-none font-medium tracking-[-0.04em] text-balance [overflow-wrap:break-word] max-tab:min-w-0 tab:text-[64px] tab:leading-[0.98] min-[1280px]:text-[80px]">
               <span className="settle block" style={settle(0.1)}>
                 {HERO.lines[0]}
               </span>{" "}
@@ -133,8 +133,9 @@ export function Hero() {
           <div
             role="img"
             aria-label={HERO.stageLabel}
-            className="max-tab:mx-auto max-tab:mt-12 max-tab:w-full max-tab:max-w-[468px] max-tab:px-6 tab:absolute tab:top-16 tab:right-0 tab:w-[520px] desk:right-[max(110px,calc(50%-610px))] desk:w-[600px]"
+            className="max-tab:mx-auto max-tab:mt-12 max-tab:w-full max-tab:max-w-[468px] max-tab:px-6 tab:absolute tab:top-28 tab:-right-16 tab:w-[420px] min-[901px]:top-16 min-[901px]:right-0 min-[901px]:w-[520px] desk:right-[max(40px,calc(50%-610px))] desk:w-[600px]"
           >
+            {/* De 761 a 900px a estátua encolhe e encosta na borda para não ficar sob o título; balão e nota saem dela porque cortariam */}
             <ScaleBox w={600} h={740} className="overflow-visible!">
               <div className="relative h-[740px] w-[600px]">
                 <Burst
@@ -198,14 +199,14 @@ export function Hero() {
                   </svg>
                 </HermesFollow>
                 <div
-                  className="pop absolute top-[118px] left-[395px] z-[3] desk:left-[430px] rounded-[16px_16px_16px_4px] bg-brand px-4 py-3 text-[15px] whitespace-nowrap text-chalk"
+                  className="pop absolute top-[118px] left-[395px] tab:max-[901px]:hidden z-[3] desk:left-[430px] rounded-[16px_16px_16px_4px] bg-brand px-4 py-3 text-[15px] whitespace-nowrap text-chalk"
                   style={settle(1.8)}
                 >
                   {HERO.message}
                 </div>
                 <Hand
                   delay={2.2}
-                  className="absolute top-[640px] left-[300px] text-[26px] whitespace-nowrap"
+                  className="absolute top-[640px] left-[300px] text-[26px] whitespace-nowrap tab:max-[901px]:hidden"
                 >
                   {HERO.note}
                 </Hand>

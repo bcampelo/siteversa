@@ -10,11 +10,10 @@ import { cssVars } from "@/components/v3/ink";
  *
  * A ponte entra por CIMA do fim da seção anterior (margem negativa) e vai de
  * transparente até a cor da seção seguinte, então a mudança dissolve em vez
- * de cortar. A altura (144px no desktop, 64px no celular) cabe no padding
- * inferior das duas seções (144px e 96px), então ela cobre só espaço vazio e
- * não escurece legenda nem conteúdo. No celular a mistura só começa nos
- * últimos 60% da altura: com a ponte curta o tom intermediário (cinza) dura
- * pouco na tela.
+ * de cortar. A altura (144px no desktop, 96px no celular) é o padding
+ * inferior das seções, então ela cobre só espaço vazio. No celular a
+ * mistura usa a altura toda: com 64px e início em 40% virava uma faixa
+ * escura de corte seco.
  *
  * `to` é a cor de chegada: a da seção que vem depois. As cores vêm dos
  * tokens; nada literal.
@@ -34,11 +33,9 @@ export function SectionBridge({ to }: { to: keyof typeof COR }) {
   // fundo e passa por um cinza sujo. Aqui a mistura é toda em oklab entre os
   // dois tokens. O primeiro passo é a origem transparente (emenda invisível) e
   // o último é exatamente a cor da seção seguinte.
-  const stops = (inicio: number) =>
+  const stops = () =>
     PASSOS.map((p, i) => {
-      const pos = Math.round(
-        inicio + (i / (PASSOS.length - 1)) * (100 - inicio),
-      );
+      const pos = Math.round((i / (PASSOS.length - 1)) * 100);
       const cor =
         p === 0
           ? `color-mix(in oklab, ${origem} 0%, transparent)`
@@ -51,10 +48,9 @@ export function SectionBridge({ to }: { to: keyof typeof COR }) {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none relative z-[2] -mt-[64px] -mb-px h-[64px] [background-image:var(--ponte-m)] tab:-mt-[144px] tab:h-[144px] tab:[background-image:var(--ponte)]"
+      className="pointer-events-none relative z-[2] -mt-24 -mb-px h-24 [background-image:var(--ponte)] tab:-mt-[144px] tab:h-[144px]"
       style={cssVars({
-        "--ponte-m": `linear-gradient(to bottom, ${stops(40)})`,
-        "--ponte": `linear-gradient(to bottom, ${stops(0)})`,
+        "--ponte": `linear-gradient(to bottom, ${stops()})`,
       })}
     />
   );

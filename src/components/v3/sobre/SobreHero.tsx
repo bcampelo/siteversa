@@ -63,7 +63,7 @@ export function SobreHero() {
             className="object-cover opacity-90 [object-position:78%_62%] tab:[object-position:78%_60%]"
           />
         </div>
-        {/* As quatro camadas abaixo são só degradê: ficam fora da leitura de tela */}
+        {/* Camadas só de degradê, fora da leitura de tela. O topo vale também no celular: sem ele a ponte de Como encontrava a foto num corte seco */}
         <div
           aria-hidden="true"
           className="absolute -inset-px tab:hidden"
@@ -76,7 +76,7 @@ export function SobreHero() {
         />
         <div
           aria-hidden="true"
-          className="absolute -inset-x-px -top-px h-32 max-tab:hidden"
+          className="absolute -inset-x-px -top-px h-24 tab:h-32"
           style={{ backgroundImage: FADE_TOPO }}
         />
         <div
