@@ -36,20 +36,20 @@ const FADE_BASE =
  */
 export function SobreHero() {
   return (
-    <section className="relative isolate overflow-clip max-tab:pt-[330px] max-tab:pb-10 tab:flex tab:min-h-[720px] tab:items-center tab:py-28">
+    <section className="relative isolate overflow-clip max-tab:pt-[330px] max-tab:pb-10 tab:flex tab:min-h-[max(720px,42vw)] tab:items-center tab:py-28">
       <div className="absolute inset-x-0 top-0 -z-10 h-[380px] overflow-hidden tab:inset-y-0 tab:h-auto"
       >
         {/* A escala cresce a partir do rosto, não do centro, para ele não sair do quadro */}
-        <div className="absolute inset-0 origin-[85%_42%] scale-[1.5] tab:origin-[72%_47%] tab:scale-[1.3]">
+        <div className="absolute inset-0 origin-[85%_42%] scale-[1.5] tab:origin-[73%_50%] tab:scale-[1.3] min-[1600px]:scale-[1.15]">
           <Image
             src="/v3/breno-faixa.webp"
             alt={SOBRE.portraitAlt}
             fill
             priority
-            quality={90}
-            sizes="100vw"
+            quality={95}
+            sizes="(min-width: 761px) 130vw, 900px"
             draggable={false}
-            className="object-cover opacity-90 contrast-[1.05] [object-position:90%_50%] tab:[object-position:78%_60%]"
+            className="object-cover opacity-90 [object-position:90%_50%] tab:[object-position:78%_60%]"
           />
         </div>
         {/* As quatro camadas abaixo são só degradê: ficam fora da leitura de tela */}

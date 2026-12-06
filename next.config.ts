@@ -30,6 +30,9 @@ const nextConfig: NextConfig = {
 
   images: {
     formats: ["image/avif", "image/webp"],
+    // Next 16 só aceita qualidades listadas aqui; fora da lista, cai em 75.
+    // 95 é a da foto do Sobre (faixa grande, o rosto aparece ampliado).
+    qualities: [75, 95],
   },
 
   async redirects() {
