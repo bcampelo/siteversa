@@ -10,6 +10,7 @@ import {
   type KeyboardEvent,
   type PointerEvent,
 } from "react";
+import { track } from "@/lib/analytics";
 import "./coverflow.css";
 
 /** Quanto tempo cada arte fica no centro quando o carrossel passa sozinho. */
@@ -46,6 +47,10 @@ function slot(offset: number): CSSProperties {
     "--zi": 10 - a,
   } as CSSProperties;
 }
+
+/** Clique de setas e pontos. Autoplay, arrasto e teclado não contam. */
+const trackNav = (label: string) =>
+  track("nav_click", { section: "pecas", label });
 
 /** Seta em SVG: o glifo de texto colado no rótulo é lido como seta decorativa. */
 function Arrow({ dir }: { dir: "left" | "right" }) {
@@ -231,7 +236,10 @@ export function Coverflow({
             type="button"
             className="cf-btn"
             aria-label={labels.prev}
-            onClick={() => step(-1)}
+            onClick={() => {
+              trackNav(labels.prev);
+              step(-1);
+            }}
           >
             <Arrow dir="left" />
           </button>
@@ -243,7 +251,10 @@ export function Coverflow({
                 className="cf-dot"
                 aria-label={`${labels.goTo} ${i + 1}`}
                 aria-current={i === cur}
-                onClick={() => setCur(i)}
+                onClick={() => {
+                  trackNav(`${labels.goTo} ${i + 1}`);
+                  setCur(i);
+                }}
               />
             ))}
           </div>
@@ -251,7 +262,10 @@ export function Coverflow({
             type="button"
             className="cf-btn"
             aria-label={labels.next}
-            onClick={() => step(1)}
+            onClick={() => {
+              trackNav(labels.next);
+              step(1);
+            }}
           >
             <Arrow dir="right" />
           </button>

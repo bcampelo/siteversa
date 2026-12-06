@@ -1,7 +1,11 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { track } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
+
+/** Cases já contados nesta visita (some ao recarregar a página). */
+const contados = new Set<string>();
 
 /**
  * Vídeo mudo em laço que só toca com o quadro visível.
@@ -22,6 +26,7 @@ export function VideoLoop({
   height,
   label,
   className,
+  trackCase,
 }: {
   webm: string;
   mp4: string;
@@ -31,19 +36,19 @@ export function VideoLoop({
   /** Descrição para leitor de tela: o vídeo não tem trilha nem controles. */
   label: string;
   className?: string;
+  /** Se informado, conta um case_open na primeira vez que o quadro entra na tela. */
+  trackCase?: string;
 }) {
   const ref = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
     const video = ref.current;
     if (!video) return;
-    if (
+    if (!("IntersectionObserver" in window)) return;
+
+    const still =
       window.location.search.includes("still") ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-      !("IntersectionObserver" in window)
-    ) {
-      return;
-    }
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     // O atributo `muted` do JSX não chega ao DOM no HTML do servidor, e sem
     // mudo o navegador recusa o play() automático
@@ -51,8 +56,12 @@ export function VideoLoop({
 
     const io = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) {
+        if (trackCase && !contados.has(trackCase)) {
+          contados.add(trackCase);
+          track("case_open", { section: "pecas", case: trackCase });
+        }
         // Promessa rejeitada (arquivo ausente, economia de dados) deixa o pôster
-        video.play().catch(() => {});
+        if (!still) video.play().catch(() => {});
       } else {
         video.pause();
       }
@@ -62,7 +71,7 @@ export function VideoLoop({
       io.disconnect();
       video.pause();
     };
-  }, []);
+  }, [trackCase]);
 
   return (
     <video

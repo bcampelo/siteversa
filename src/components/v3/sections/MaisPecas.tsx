@@ -69,6 +69,7 @@ export function MaisPecas() {
               width={joinClub.tv.width}
               height={joinClub.tv.height}
               label={joinClub.tv.label}
+              trackCase="joinclub"
             />
             <figcaption className={CAPTION}>{joinClub.tv.caption}</figcaption>
           </figure>
@@ -80,6 +81,7 @@ export function MaisPecas() {
               width={joinClub.stories.width}
               height={joinClub.stories.height}
               label={joinClub.stories.label}
+              trackCase="joinclub"
             />
             <figcaption className={CAPTION}>
               {joinClub.stories.caption}
