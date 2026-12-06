@@ -33,7 +33,7 @@ export const SITE = {
     instagram: "https://instagram.com/helloversa",
   },
 
-  // Âncoras da home v3, que é uma página só. As outras rotas continuam acessíveis por URL e pelo rodapé.
+  // Âncoras da home v3, que é uma página só. As rotas antigas seguem acessíveis só por URL, com noindex.
   nav: [
     { label: "Serviços", href: "/#servicos" },
     { label: "Trabalhos", href: "/#trabalhos" },

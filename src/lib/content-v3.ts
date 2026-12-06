@@ -458,13 +458,11 @@ export const RODAPE = {
     { label: "Sobre", href: "/#sobre" },
   ],
   instagram: "Instagram",
-  /** Rotas fora da home, que continuam acessíveis pelo rodapé. */
-  more: [
-    { label: "Todos os serviços", href: "/servicos" },
-    { label: "Diagnóstico gratuito", href: "/diagnostico" },
-    { label: "Ferramentas", href: "/ferramentas" },
-    { label: "Privacidade e dados", href: "/privacidade" },
-  ],
+  /**
+   * Só páginas no visual v3. /servicos, /diagnostico e /ferramentas seguem
+   * no ar com noindex, fora da navegação até serem refeitas.
+   */
+  more: [{ label: "Privacidade e dados", href: "/privacidade" }],
   copyright: "Versa",
 } as const;
 
