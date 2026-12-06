@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { VersaMark } from "@/components/brand/VersaMark";
 import { VersaWordmark } from "@/components/brand/VersaWordmark";
 import { Button } from "@/components/ui/Button";
 import { TrackedLink } from "@/components/ui/TrackedLink";
 import { CTA, SITE } from "@/lib/site";
+import { useMediaQuery } from "@/lib/useMediaQuery";
 import { whatsappUrl } from "@/lib/whatsapp";
 
 /** Rolagem a partir da qual o cabeçalho ganha fundo. */
@@ -35,7 +36,11 @@ const cobertasIniciais = (path: string) => (path === "/" ? ["hero"] : []);
  * o botão pequeno. As outras rotas continuam acessíveis pelo rodapé.
  */
 export function Header() {
-  const scrolled = useSyncExternalStore(subscribe, scrolledNow, scrolledOnServer);
+  const scrolled = useSyncExternalStore(
+    subscribe,
+    scrolledNow,
+    scrolledOnServer,
+  );
   const pathname = usePathname();
   // Um botão de WhatsApp por vez: o do cabeçalho some enquanto o hero ou o
   // fechamento (que têm o seu) estão na tela. Sem esses ids, fica sempre.
@@ -50,7 +55,9 @@ export function Header() {
     if (alvos.length === 0) return;
     const io = new IntersectionObserver((entries) => {
       setCobertas((prev) => {
-        const ids = new Set(prev.path === pathname ? prev.ids : cobertasIniciais(pathname));
+        const ids = new Set(
+          prev.path === pathname ? prev.ids : cobertasIniciais(pathname),
+        );
         for (const e of entries) {
           if (e.isIntersecting) ids.add(e.target.id);
           else ids.delete(e.target.id);
@@ -77,8 +84,26 @@ export function Header() {
   }, [pathname]);
   const sobreAtivo = sobre.path === pathname && sobre.ativo;
 
-  const idsAtuais = cobertas.path === pathname ? cobertas.ids : cobertasIniciais(pathname);
-  const cta = idsAtuais.length > 0 ? "oculto" : "visivel";
+  const idsAtuais =
+    cobertas.path === pathname ? cobertas.ids : cobertasIniciais(pathname);
+  // No celular o botão fica sempre no cabeçalho; só entra uma vez, pelo CSS
+  const celular = useMediaQuery("(max-width: 760px)");
+  const cta = !celular && idsAtuais.length > 0 ? "oculto" : "visivel";
+
+  // Brilho depois da primeira entrada da visita (sessão), nunca a cada
+  // rolagem. Vai direto no DOM: o React não renderiza data-brilho.
+  const ctaRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ctaRef.current;
+    if (cta !== "visivel" || !el || "brilho" in el.dataset) return;
+    try {
+      if (sessionStorage.getItem("cta-brilho")) return;
+      sessionStorage.setItem("cta-brilho", "1");
+    } catch {
+      return;
+    }
+    el.dataset.brilho = "";
+  }, [cta]);
 
   return (
     <header
@@ -112,19 +137,25 @@ export function Header() {
               section={item.href === "/#sobre" ? "header" : "header-nav"}
               ctaLabel={item.label}
               // Só o Sobre acompanha a rolagem; as outras âncoras não ficam em destaque
-              aria-current={item.href === "/#sobre" && sobreAtivo ? "location" : undefined}
+              aria-current={
+                item.href === "/#sobre" && sobreAtivo ? "location" : undefined
+              }
               className="text-[0.9375rem] text-fog [transition:color_.22s] hover:text-chalk aria-[current=location]:text-chalk max-tab:hidden"
             >
               {item.label}
             </TrackedLink>
           ))}
+          {/* Entrada, saída e brilho ficam no ink.css (.hcta); aqui só o estado */}
           <div
             inert={cta === "oculto"}
             aria-hidden={cta === "oculto"}
-            className={`[transition-property:opacity] [transition-duration:.22s] ${
-              cta === "oculto" ? "pointer-events-none opacity-0" : "opacity-100"
-            }`}
+            data-cta={cta}
+            ref={ctaRef}
+            className="hcta relative"
           >
+            <span aria-hidden="true" className="hcta-brilho">
+              <span />
+            </span>
             <Button
               href={whatsappUrl("header")}
               external

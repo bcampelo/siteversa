@@ -54,18 +54,8 @@ export function CaseFrame({
 
   return (
     <DrawGroup as="figure" className="mb-12 min-w-0 tab:mb-16">
-      {pause ? (
-        <LoopHost
-          className={BOX}
-          pauseLabel={pause.pause}
-          resumeLabel={pause.resume}
-        >
-          {stage}
-        </LoopHost>
-      ) : (
-        <div className={BOX}>{stage}</div>
-      )}
-      <figcaption className="flex flex-col gap-1 pt-4 tab:flex-row tab:items-baseline tab:justify-between tab:gap-6">
+      {/* Nome do case em cima do palco: o visitante sabe de quem é antes de ver as peças */}
+      <figcaption className="flex flex-col gap-1 pb-4 tab:flex-row tab:items-baseline tab:justify-between tab:gap-6">
         <div className="min-w-0">
           <strong className="block font-display text-[28px] leading-[1.55] font-medium tracking-[-0.02em] tab:inline">
             {name}
@@ -89,6 +79,17 @@ export function CaseFrame({
           </TrackedLink>
         )}
       </figcaption>
+      {pause ? (
+        <LoopHost
+          className={BOX}
+          pauseLabel={pause.pause}
+          resumeLabel={pause.resume}
+        >
+          {stage}
+        </LoopHost>
+      ) : (
+        <div className={BOX}>{stage}</div>
+      )}
     </DrawGroup>
   );
 }
