@@ -131,28 +131,47 @@ export const CASES = {
   translima: {
     name: "TransLima Express",
     description:
-      "Tráfego pago no Meta, um anúncio para cada momento do cliente.",
+      "Tráfego pago no Meta: o seguidor do anúncio saiu de R$ 5,47 para R$ 1,13.",
     stageLabel:
-      "Três slides do case da TransLima Express com a estratégia e os números da conta, ao lado do Atlas de mármore",
+      "Painel do case da TransLima Express: seguidores vindos do anúncio, custo por seguidor e conversas no WhatsApp, antes e agora, ao lado das capas de dois Reels",
     statueAlt: "Atlas de mármore carregando uma caixa de papelão",
     note: "a carga é o cliente",
     /**
-     * Slides reais do case (1080x1350, reduzidos para 600x750). Esquerda e
-     * direita abrem em leque; o do meio, com os números, é o principal.
+     * Números do relatório de fechamento (painel da Meta). Não arredondar nem
+     * recalcular: o Breno assina o relatório. Outros blocos da home (painel
+     * de anúncios de Serviços) leem daqui.
      */
-    slides: {
-      left: {
-        src: "/v3/translima/case-02.webp",
-        alt: "Slide: quem vê o anúncio hoje quase nunca tem algo para enviar hoje.",
-      },
-      right: {
-        src: "/v3/translima/case-04.webp",
-        alt: "Slide: para quem já conhece, um anúncio com botão de WhatsApp. As conversas começaram a chegar pelo botão.",
-      },
-      center: {
-        src: "/v3/translima/case-03.webp",
-        alt: "Slide: para quem ainda não precisa, o anúncio leva ao perfil. 42.783 pessoas alcançadas no último mês, 210 mil visualizações do vídeo e mais 847 seguidores desde agosto.",
-      },
+    dados: {
+      titulo: "Antes e agora",
+      antesLabel: "antes",
+      agoraLabel: "agora",
+      metricas: [
+        { id: "seguidores", label: "Seguidores vindos do anúncio", antes: 94, agora: 322, tipo: "int", delta: "3,4x" },
+        { id: "custo-seguidor", label: "Custo por seguidor", antes: 5.47, agora: 1.13, tipo: "brl", delta: "79% mais barato", destaque: true },
+        { id: "conversas", label: "Conversas no WhatsApp", antes: 22, agora: 29, tipo: "int", delta: "+32%" },
+        { id: "custo-conversa", label: "Custo por conversa", antes: 6.0, agora: 4.45, tipo: "brl", delta: "26% mais barato" },
+      ],
+      investido: "R$ 363,47",
+      fonte:
+        "Fonte: relatório de fechamento, painel da Meta. 12/nov a 5/dez de 2026, contra 12/out a 11/nov. Investido no período: R$ 363,47.",
+    },
+    /** Capas dos dois Reels que mais renderam. Sem player: só imagem e número. */
+    reels: {
+      legenda: "visualizações no Instagram da TransLima",
+      sufixo: "mil",
+      itens: [
+        {
+          src: "/v3/translima/reel-como-enviar.webp",
+          alt: "Capa do Reel \"Ainda não sabe como enviar pela Trans Lima?\", com uma atendente sorrindo na frente do balcão da loja.",
+          views: 214,
+        },
+        {
+          src: "/v3/translima/reel-jurua.webp",
+          alt: "Capa do Reel \"De Rio Branco ao Juruá, a melhor é a Trans Lima\", com a atendente preenchendo uma etiqueta de encomenda.",
+          views: 65,
+          nota: "252 seguidores com este vídeo",
+        },
+      ],
     },
   },
   arasuper: {
