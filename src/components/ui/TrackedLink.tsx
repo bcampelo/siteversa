@@ -2,8 +2,6 @@
 
 import type { AnchorHTMLAttributes, MouseEvent, ReactNode } from "react";
 import { track, type VersaEvent } from "@/lib/analytics";
-import { getAttribution } from "@/lib/attribution";
-import { withCampaignTag } from "@/lib/whatsapp";
 
 /**
  * Link comum, contado.
@@ -31,16 +29,6 @@ export function TrackedLink({
   const isMail = href.startsWith("mailto");
 
   function handleClick(e: MouseEvent<HTMLAnchorElement>) {
-    // Ver o comentário equivalente em Button.tsx.
-    if (isWhatsApp) {
-      const a = getAttribution();
-      e.currentTarget.href = withCampaignTag(
-        href,
-        a.utm_campaign ?? a.last_utm_campaign,
-        section,
-      );
-    }
-
     track(
       event ??
         (isWhatsApp ? "whatsapp_click" : isMail ? "email_click" : "nav_click"),

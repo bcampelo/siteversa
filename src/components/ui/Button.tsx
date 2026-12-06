@@ -3,8 +3,6 @@
 import Link from "next/link";
 import type { ComponentProps, MouseEvent, ReactNode } from "react";
 import { track, type VersaEvent } from "@/lib/analytics";
-import { getAttribution } from "@/lib/attribution";
-import { withCampaignTag } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
 
 type Variant = "primary" | "ghost" | "quiet";
@@ -84,26 +82,15 @@ export function Button({
   const isExternal = external || href.startsWith("http") || isMail;
 
   function handleClick(e: MouseEvent<HTMLAnchorElement>) {
-    /*
-      A campanha de origem entra na mensagem no momento do clique, e não na
-      montagem. Reescrever o href aqui evita estado, evita divergência entre
-      servidor e cliente, e o navegador lê o atributo depois deste handler,
-      então a mensagem já sai com a origem embutida.
-    */
-    if (isWhatsApp) {
-      const a = getAttribution();
-      e.currentTarget.href = withCampaignTag(
-        href,
-        a.utm_campaign ?? a.last_utm_campaign,
+    track(
+      event ??
+        (isWhatsApp ? "whatsapp_click" : isMail ? "email_click" : "cta_click"),
+      {
         section,
-      );
-    }
-
-    track(event ?? (isWhatsApp ? "whatsapp_click" : isMail ? "email_click" : "cta_click"), {
-      section,
-      label: ctaLabel,
-      destino: isWhatsApp ? "whatsapp" : isMail ? "email" : href,
-    });
+        label: ctaLabel,
+        destino: isWhatsApp ? "whatsapp" : isMail ? "email" : href,
+      },
+    );
     onClick?.(e as never);
   }
 
