@@ -21,9 +21,6 @@ import "@/components/v3/sobre/sobre.css";
  *
  * O Sobre era a rota /sobre, que hoje redireciona para /#sobre. Ele não tem
  * fechamento próprio: o Fechamento da home já é o chamado final.
- *
- * As 14 seções anteriores (src/components/sections) continuam no
- * repositório, só deixaram de ser importadas daqui.
  */
 export default function Home() {
   return (

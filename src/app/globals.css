@@ -777,6 +777,26 @@ html[data-intro="1"] .preloader-bar {
    Acessibilidade — prefers-reduced-motion
    ========================================================================= */
 
+/* Aviso de cookies: entra e sai subindo 24px, na curva da Versa. Era Motion; CSS basta */
+@keyframes consent-in {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+  }
+}
+@keyframes consent-out {
+  to {
+    opacity: 0;
+    translate: 0 24px;
+  }
+}
+.consent-in {
+  animation: consent-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.consent-out {
+  animation: consent-out 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

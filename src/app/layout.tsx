@@ -12,7 +12,6 @@ import { ConsentDefaultScript } from "@/components/analytics/ConsentDefaultScrip
 import { WebVitals } from "@/components/analytics/WebVitals";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
-import { MotionProvider } from "@/components/providers/MotionProvider";
 import { PUBLIC_ENV } from "@/lib/env";
 import { SITE } from "@/lib/site";
 
@@ -196,18 +195,16 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
 
-        <MotionProvider>
-          <a
-            href="#conteudo"
-            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-chalk focus:px-5 focus:py-3 focus:text-sm focus:font-medium focus:text-ink"
-          >
-            Ir para o conteúdo
-          </a>
+        <a
+          href="#conteudo"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-chalk focus:px-5 focus:py-3 focus:text-sm focus:font-medium focus:text-ink"
+        >
+          Ir para o conteúdo
+        </a>
 
-          <Header />
-          <main id="conteudo">{children}</main>
-          <Footer />
-        </MotionProvider>
+        <Header />
+        <main id="conteudo">{children}</main>
+        <Footer />
 
         <Analytics />
         <WebVitals />
