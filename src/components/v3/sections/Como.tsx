@@ -40,6 +40,7 @@ export function Como() {
         <Parallax>
           <Engraving
             src="/v3/mao-caneta.webp"
+            mobileSrc="/v3/mao-caneta-m.webp"
             alt={ROADMAP.handAlt}
             width={480}
             height={580}

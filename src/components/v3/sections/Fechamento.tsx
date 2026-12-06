@@ -36,6 +36,7 @@ export function Fechamento() {
         <Parallax>
           <Engraving
             src="/v3/busto-cta.webp"
+            mobileSrc="/v3/busto-cta-m.webp"
             alt={FECHAMENTO.bustAlt}
             width={560}
             height={600}

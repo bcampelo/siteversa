@@ -57,7 +57,8 @@ export function SobreHero() {
             fill
             loading="lazy"
             quality={95}
-            sizes="(min-width: 761px) 130vw, 200vw"
+            // No celular a foto 3:2 cobre um 4:5 (1,88x a largura) e ainda escala 1,6x
+            sizes="(min-width: 761px) 130vw, 300vw"
             draggable={false}
             className="object-cover opacity-90 [object-position:78%_62%] tab:[object-position:78%_60%]"
           />

@@ -2,7 +2,7 @@ import Image from "next/image";
 import { Burst, Engraving, Hand, Parallax } from "@/components/v3/ink";
 import { CASES } from "@/lib/content-v3";
 import { cn } from "@/lib/utils";
-import { CaseFrame } from "./CaseFrame";
+import { CaseFrame, stageSizes } from "./CaseFrame";
 
 const c = CASES.arasuper;
 
@@ -13,8 +13,10 @@ const fadeStyle = { maskImage: FADE, WebkitMaskImage: FADE };
 
 function Tile({
   tile,
+  compact,
 }: {
   tile: { src: string; width: number; height: number; alt: string };
+  compact?: boolean;
 }) {
   return (
     <Image
@@ -22,7 +24,8 @@ function Tile({
       alt={tile.alt}
       width={tile.width}
       height={tile.height}
-      sizes="(min-width: 760px) 240px, 45vw"
+      // Desktop: 3 colunas em 632px do palco. Celular: 2 colunas no card, com 16px de respiro e 12px de vão
+      sizes={compact ? "calc(50vw - 48px)" : stageSizes(198)}
       className="block h-auto w-full rounded-[14px]"
     />
   );
@@ -57,7 +60,7 @@ function Colunas({
           style={{ marginTop: compact ? col.marginTop / 2 : col.marginTop }}
         >
           {[...col.tiles, ...col.tiles].map((t, j) => (
-            <Tile key={j} tile={t} />
+            <Tile key={j} tile={t} compact={compact} />
           ))}
         </div>
       ))}
@@ -123,7 +126,7 @@ export function Arasuper() {
               <Burst {...BURST} className="inset-0 h-full w-full" />
               <Parallax>
                 <Engraving
-                  src="/v3/higia.webp"
+                  src="/v3/higia-m.webp"
                   alt={c.statueAlt}
                   width={360}
                   height={560}

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Hand, Pen, cssVars } from "@/components/v3/ink";
 import { SERVICOS } from "@/lib/content-v3";
-import { Palco, camada, viewBox } from "./Palco";
+import { Palco, camada, palcoSizes, viewBox } from "./Palco";
 
 const { passos, tela, codigo, deploy, tag, stageLabel } = SERVICOS.items.sites;
 
@@ -21,7 +21,7 @@ export function PalcoSites() {
       <div className="adin absolute top-7 left-7 w-[200px]" style={cssVars({ "--d": "0.4s" })}>
         <p className={NUM} data-n="1">{passos[0]}</p>
         <div className="overflow-hidden rounded-[10px] border border-line-dark bg-ink">
-          <Image src={tela.src} alt={tela.alt} width={968} height={885} sizes="200px" className="block h-auto w-full" />
+          <Image src={tela.src} alt={tela.alt} width={968} height={885} sizes={palcoSizes(200)} className="block h-auto w-full" />
         </div>
       </div>
 
