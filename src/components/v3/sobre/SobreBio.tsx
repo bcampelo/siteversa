@@ -18,7 +18,7 @@ const { bio } = SOBRE;
 export function SobreBio() {
   return (
     // Padding inferior 134px (não 144): fecha a distância até o título do fechamento como no print aprovado
-    <section className="py-24 tab:pt-36 tab:pb-[134px]">
+    <section className="pt-20 pb-24 tab:pt-36 tab:pb-[134px]">
       <DrawGroup className="wrap grid items-start gap-x-24 gap-y-14 desk:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <div className="min-w-0">
           <RevealTitle className="max-w-[14ch] font-display text-[40px] leading-none font-medium tracking-[-0.04em] text-balance [overflow-wrap:break-word] tab:text-[56px]">

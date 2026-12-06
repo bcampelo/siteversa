@@ -32,13 +32,15 @@ export function Fechamento() {
           dur={2.2}
           className="top-[-20px] left-1/2 -ml-[100%] h-auto w-[200%] tab:top-0 tab:-ml-[600px] tab:h-[660px] tab:w-[1200px]"
         />
+        {/* No celular o busto desce e apaga: a citação fica sobre o rosto e precisa de contraste AA (medido ≥ 5:1) */}
         <Parallax>
           <Engraving
             src="/v3/busto-cta.webp"
+            mobileSrc="/v3/busto-cta-m.webp"
             alt={FECHAMENTO.bustAlt}
             width={560}
             height={600}
-            className="absolute top-6 left-1/2 -ml-[160px] h-[340px] w-[320px] opacity-40 tab:top-10 tab:-ml-[280px] tab:h-[600px] tab:w-[560px]"
+            className="absolute top-[90px] left-1/2 -ml-[160px] h-[340px] w-[320px] opacity-25 tab:top-10 tab:opacity-40 tab:-ml-[280px] tab:h-[600px] tab:w-[560px]"
           />
         </Parallax>
 

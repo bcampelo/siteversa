@@ -11,7 +11,7 @@ const link = "inline-flex min-h-11 items-center [transition:color_.22s] hover:te
 /**
  * Rodapé da referência: marca, links e direitos numa linha só. Embaixo vai
  * uma segunda linha, mais discreta, com o que a referência não mostra mas o
- * site precisa: as rotas fora da home e o WhatsApp (origem `footer`).
+ * site precisa: a privacidade e o WhatsApp (origem `footer`).
  */
 export function Footer() {
   const year = new Date().getFullYear();

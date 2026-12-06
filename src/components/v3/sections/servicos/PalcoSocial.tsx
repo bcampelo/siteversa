@@ -3,7 +3,7 @@ import { VersaMark } from "@/components/brand/VersaMark";
 import { Hand, Pen, cssVars } from "@/components/v3/ink";
 import { SERVICOS } from "@/lib/content-v3";
 import { cn } from "@/lib/utils";
-import { Palco, camada, viewBox } from "./Palco";
+import { Palco, camada, palcoSizes, viewBox } from "./Palco";
 
 const { handle, bio, grade, tag, stageLabel } = SERVICOS.items.social;
 
@@ -37,7 +37,7 @@ export function PalcoSocial() {
                   destaque && "z-[1] scale-[1.12] rounded-[4px] shadow-[0_0_0_2px_var(--color-accent),0_12px_28px_-8px_var(--color-ink)]",
                 )}
               >
-                <Image src={g.src} alt={g.alt} fill sizes="108px" className="object-cover object-top" />
+                <Image src={g.src} alt={g.alt} fill sizes={palcoSizes(destaque ? 114 : 102)} className="object-cover object-top" />
               </div>
             );
           })}

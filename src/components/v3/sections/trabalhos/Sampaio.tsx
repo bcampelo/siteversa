@@ -2,7 +2,7 @@ import Image from "next/image";
 import { Burst, Engraving, Hand, Parallax, ScaleBox, cssVars } from "@/components/v3/ink";
 import { CASES } from "@/lib/content-v3";
 import { cn } from "@/lib/utils";
-import { CaseFrame } from "./CaseFrame";
+import { CaseFrame, stageSizes } from "./CaseFrame";
 
 const c = CASES.sampaio;
 
@@ -18,6 +18,7 @@ function Tela({
   s,
   className,
   w,
+  compact,
   delay,
   priority,
 }: {
@@ -25,6 +26,8 @@ function Tela({
   className: string;
   /** Largura em px do elemento, para o `sizes`. */
   w: number;
+  /** Palco do celular: 760px dentro do card, com 12px de respiro de cada lado. */
+  compact?: boolean;
   delay?: string;
   priority?: boolean;
 }) {
@@ -38,7 +41,7 @@ function Tela({
         alt={s.alt}
         width={968}
         height={885}
-        sizes={`${w}px`}
+        sizes={compact ? `calc((100vw - 74px) * ${+(w / 760).toFixed(4)})` : stageSizes(w)}
         priority={priority}
         className="block h-auto w-full"
       />
@@ -55,9 +58,9 @@ function Pecas({ compact }: { compact?: boolean }) {
   const { hero, socios, areas } = c.screens;
   return compact ? (
     <>
-      <Tela s={socios} w={400} delay=".45s" className="top-[40px] left-[10px] z-[1] -rotate-[5deg]" />
-      <Tela s={areas} w={400} delay=".55s" className="top-[60px] left-[350px] z-[1] rotate-[5deg]" />
-      <Tela s={hero} w={500} className="top-[30px] left-[130px] z-[2]" />
+      <Tela s={socios} w={400} compact delay=".45s" className="top-[40px] left-[10px] z-[1] -rotate-[5deg]" />
+      <Tela s={areas} w={400} compact delay=".55s" className="top-[60px] left-[350px] z-[1] rotate-[5deg]" />
+      <Tela s={hero} w={500} compact className="top-[30px] left-[130px] z-[2]" />
       <Hand delay={1} className="absolute top-[480px] left-[500px] z-[3] text-[24px] whitespace-nowrap">
         {c.note}
       </Hand>
@@ -130,7 +133,7 @@ export function Sampaio() {
             />
             <Parallax>
               <Engraving
-                src="/v3/justica.webp"
+                src="/v3/justica-m.webp"
                 alt={c.statueAlt}
                 width={440}
                 height={600}

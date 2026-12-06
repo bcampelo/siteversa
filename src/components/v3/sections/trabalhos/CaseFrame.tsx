@@ -7,6 +7,13 @@ import { LoopHost } from "./LoopHost";
 export const STAGE_W = 1120;
 export const STAGE_H = 600;
 
+/**
+ * `sizes` de uma imagem com `px` de largura no palco do desktop. O palco
+ * ocupa o .wrap (1120px úteis a partir de 1200px de tela) e escala junto.
+ */
+export const stageSizes = (px: number) =>
+  `(min-width: 1200px) ${px}px, calc((100vw - 80px) * ${+(px / STAGE_W).toFixed(4)})`;
+
 const BOX =
   "relative overflow-hidden rounded-[24px] border border-line-dark bg-ink-3";
 

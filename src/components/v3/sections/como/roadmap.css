@@ -56,13 +56,17 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* Etapa apagada até a caneta passar pelo ponto */
-  .js:not(.still) .rm-step .rm-body {
-    opacity: 0.18;
-    transition: opacity 0.5s ease;
+  /*
+    Etapa apagada até a caneta passar pelo ponto. Apaga pela cor, não pela
+    opacidade: número, título e texto vão para um cinza só, com 4,8:1 sobre
+    o chalk (AA). Acesa, volta o brand do número, o ink do título (18:1) e o
+    muted do texto (6,2:1). Fora de @layer, vence as utilidades do Tailwind.
+  */
+  .js:not(.still) .rm-step .rm-body * {
+    transition: color 0.5s ease;
   }
-  .js:not(.still) .rm-step[data-on] .rm-body {
-    opacity: 1;
+  .js:not(.still) .rm-step:not([data-on]) .rm-body * {
+    color: color-mix(in oklab, var(--color-muted) 88%, var(--color-chalk));
   }
 
   .js:not(.still) .rm-dot {

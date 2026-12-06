@@ -1,7 +1,7 @@
 import { Burst, Engraving, Hand, Parallax } from "@/components/v3/ink";
 import { CASES } from "@/lib/content-v3";
 import { cn } from "@/lib/utils";
-import { CaseFrame } from "./CaseFrame";
+import { CaseFrame, stageSizes } from "./CaseFrame";
 import { PainelDados, ReelsTranslima } from "./DadosTranslima";
 
 const c = CASES.translima;
@@ -51,6 +51,7 @@ export function Translima() {
           <ReelsTranslima
             className="absolute top-[110px] left-[540px] z-[2]"
             largura="170px"
+            sizes={stageSizes(170)}
           />
         </>
       }
@@ -78,7 +79,7 @@ export function Translima() {
               />
               <Parallax>
                 <Engraving
-                  src="/v3/atlas.webp"
+                  src="/v3/atlas-m.webp"
                   alt={c.statueAlt}
                   width={360}
                   height={560}

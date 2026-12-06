@@ -83,7 +83,16 @@ export function PainelDados({ className }: { className?: string }) {
 }
 
 /** Dois cards 9:16 com a capa do Reel e as visualizações. Sem player, sem link. */
-export function ReelsTranslima({ className, largura }: { className?: string; largura: string }) {
+export function ReelsTranslima({
+  className,
+  largura,
+  sizes = largura,
+}: {
+  className?: string;
+  largura: string;
+  /** Só quando o card escala junto com o palco do desktop. */
+  sizes?: string;
+}) {
   const [ref, p] = useEntrada<HTMLDivElement>();
 
   return (
@@ -96,7 +105,7 @@ export function ReelsTranslima({ className, largura }: { className?: string; lar
                 src={r.src}
                 alt={r.alt}
                 fill
-                sizes="170px"
+                sizes={sizes}
                 loading="lazy"
                 className="object-cover"
               />

@@ -25,6 +25,7 @@ export function useEntrada<T extends HTMLElement>() {
         const t0 = performance.now();
         const tick = (now: number) => {
           const t = Math.min(1, (now - t0) / 1400);
+          // Em t = 1 isto dá 1 exato: o último frame mostra o número do relatório, sem arredondar
           setP(1 - Math.pow(1 - t, 4));
           if (t < 1) raf = requestAnimationFrame(tick);
         };

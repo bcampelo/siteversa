@@ -46,8 +46,8 @@ const nextConfig: NextConfig = {
     return [
       { source: "/:path*", headers: securityHeaders },
       {
-        // Mídia do portfólio é imutável: cache agressivo.
-        source: "/:folder(video|work)/:file*",
+        // Mídia do portfólio e da v3 é imutável: cache agressivo. Trocar um arquivo pede nome novo.
+        source: "/:folder(video|work|v3)/:file*",
         headers: [
           {
             key: "Cache-Control",

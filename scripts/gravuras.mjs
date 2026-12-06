@@ -2,6 +2,7 @@
  * Assa as gravuras da home v3 em WebP com transparência.
  *
  * Uso: node scripts/gravuras.mjs [nome ...]
+ *      node scripts/gravuras.mjs --celular   (variantes -m, a partir das assadas)
  *
  * Por que existe: a referência fazia o efeito no navegador, com
  * filter: contrast(14), mix-blend-mode e máscara CSS sobre cada estátua. Isso
@@ -338,7 +339,33 @@ function assar(g, { data, canais, W, H }) {
 
 /* --------------------------------------------------------------------- main */
 
+/**
+ * Variantes de celular, em px de largura: cerca de 2x a largura exibida até
+ * 760px. Saem da gravura já assada (reduzida com lanczos), então não
+ * dependem das fontes em ~/Downloads e mantêm o mesmo traço. O Hermes tem
+ * entrada própria acima porque é o LCP e merece o cálculo direto.
+ */
+const CELULAR = {
+  justica: 470, // 235px no case da Sampaio
+  atlas: 244, // 122px no case da TransLima (a 404 usa a inteira: 360px)
+  higia: 412, // 206px no case da Arasuper
+  "mao-caneta": 480, // 240px em Como trabalhamos
+  "busto-cta": 640, // 320px no fechamento
+};
+
+async function celular() {
+  for (const [nome, largura] of Object.entries(CELULAR)) {
+    const info = await sharp(join(OUT, `${nome}.webp`))
+      .resize({ width: largura, kernel: "lanczos3" })
+      .webp({ quality: 80, alphaQuality: 80, effort: 6 })
+      .toFile(join(OUT, `${nome}-m.webp`));
+    console.log(`${nome}-m.webp  ${info.width}x${info.height}  ${(info.size / 1024).toFixed(0)} KB`);
+  }
+}
+
 async function main() {
+  // node scripts/gravuras.mjs --celular: só refaz as variantes de celular
+  if (process.argv.includes("--celular")) return celular();
   const pedidas = process.argv.slice(2);
   const lista = pedidas.length
     ? GRAVURAS.filter((g) => pedidas.includes(g.nome))

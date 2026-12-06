@@ -39,12 +39,7 @@ function Inner({ children }: { children: ReactNode }) {
  * Virou componente de cliente por um motivo comercial, não técnico: todo
  * clique de CTA precisa ser contado com a seção de origem junto. Antes disso
  * o site tinha nove pontos de saída e nenhuma forma de saber qual deles
- * trazia conversa.
- *
- * Nos links de WhatsApp o componente ainda reescreve a mensagem depois da
- * montagem, acrescentando a campanha de origem no fim do texto. Assim a
- * origem chega no atendimento mesmo que o analytics esteja bloqueado por
- * extensão ou por recusa de cookie.
+ * trazia conversa. A mensagem do WhatsApp é a mesma em todos os botões.
  */
 export function Button({
   href,

@@ -1,6 +1,5 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ANALYTICS_MODE, PUBLIC_ENV } from "@/lib/env";
@@ -20,6 +19,8 @@ const KEY = "versa:consent";
  */
 export function ConsentBanner() {
   const [visible, setVisible] = useState(false);
+  // Saída em CSS: a classe troca e o banner só desmonta no fim da animação
+  const [leaving, setLeaving] = useState(false);
   const hasTags = ANALYTICS_MODE !== "off" || Boolean(PUBLIC_ENV.metaPixelId);
 
   useEffect(() => {
@@ -55,54 +56,44 @@ export function ConsentBanner() {
     }
     window.dispatchEvent(new Event("versa:consent-change"));
     track("consent_update", { section: "consent", choice: value });
-    setVisible(false);
+    setLeaving(true);
   }
 
-  if (!hasTags) return null;
+  if (!hasTags || !visible) return null;
 
   return (
-    <AnimatePresence>
-      {visible && (
-        <motion.div
-          role="dialog"
-          aria-label="Aviso de cookies"
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: 24 }}
-          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-x-3 bottom-3 z-[70] mx-auto max-w-3xl rounded-2xl border border-chalk/12 bg-ink-2/95 p-5 shadow-[0_30px_80px_-40px_rgba(0,0,0,0.95)] backdrop-blur-xl max-tab:backdrop-blur-sm sm:inset-x-6 sm:bottom-6 sm:p-6"
-        >
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
-            <p className="text-[0.8125rem] leading-relaxed text-fog">
-              Usamos cookies para medir de onde vêm as visitas e o que funciona
-              no site. Sem isso, a gente também ficaria no escuro.{" "}
-              <Link
-                href="/privacidade"
-                className="link-underline text-chalk"
-              >
-                Como tratamos seus dados
-              </Link>
-              .
-            </p>
-            <div className="flex shrink-0 gap-2">
-              <button
-                type="button"
-                onClick={() => decide("denied")}
-                className="rounded-full border border-chalk/15 px-5 py-2.5 text-[0.8125rem] text-fog transition-colors duration-300 hover:border-chalk/35 hover:text-chalk"
-              >
-                Recusar
-              </button>
-              <button
-                type="button"
-                onClick={() => decide("granted")}
-                className="rounded-full bg-chalk px-5 py-2.5 text-[0.8125rem] font-medium text-ink transition-opacity duration-300 hover:opacity-90"
-              >
-                Aceitar
-              </button>
-            </div>
-          </div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+    <div
+      role="dialog"
+      aria-label="Aviso de cookies"
+      onAnimationEnd={() => leaving && setVisible(false)}
+      className={`${leaving ? "consent-out" : "consent-in"} fixed inset-x-3 bottom-3 z-[70] mx-auto max-w-3xl rounded-2xl border border-chalk/12 bg-ink-2/95 p-5 shadow-[0_30px_80px_-40px_rgba(0,0,0,0.95)] backdrop-blur-xl max-tab:backdrop-blur-sm sm:inset-x-6 sm:bottom-6 sm:p-6`}
+    >
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+        <p className="text-[0.8125rem] leading-relaxed text-fog">
+          Usamos cookies para medir de onde vêm as visitas e o que funciona no
+          site. Sem isso, a gente também ficaria no escuro.{" "}
+          <Link href="/privacidade" className="link-underline text-chalk">
+            Como tratamos seus dados
+          </Link>
+          .
+        </p>
+        <div className="flex shrink-0 gap-2">
+          <button
+            type="button"
+            onClick={() => decide("denied")}
+            className="rounded-full border border-chalk/15 px-5 py-2.5 text-[0.8125rem] text-fog transition-colors duration-300 hover:border-chalk/35 hover:text-chalk"
+          >
+            Recusar
+          </button>
+          <button
+            type="button"
+            onClick={() => decide("granted")}
+            className="rounded-full bg-chalk px-5 py-2.5 text-[0.8125rem] font-medium text-ink transition-opacity duration-300 hover:opacity-90"
+          >
+            Aceitar
+          </button>
+        </div>
+      </div>
+    </div>
   );
 }

@@ -20,7 +20,7 @@ const ink = (pct: number) =>
  * rosto está em ~72% da largura, já nítido.
  */
 const FADE_LATERAL = `linear-gradient(to right, ${ink(100)} 0%, ${ink(100)} 40%, ${ink(96)} 44%, ${ink(86)} 48%, ${ink(70)} 52%, ${ink(52)} 56%, ${ink(35)} 60%, ${ink(20)} 64%, ${ink(9)} 68%, ${ink(3)} 72%, transparent 76%)`;
-/** No celular a foto aparece inteira no topo e só a base apaga, para o texto que vem logo abaixo. */
+/** No celular só a base apaga, para o texto que vem logo abaixo. */
 const FADE_VERTICAL =
   "linear-gradient(to bottom, transparent 0%, transparent 62%, var(--color-ink) 100%)";
 /**
@@ -41,25 +41,26 @@ const FADE_BASE = rampa("top");
  * título e notas quando a seção entra na tela. Por isso o cargo usa `.final`
  * (espera o `data-drawn`) e não `.settle`.
  *
- * Desktop: a foto cobre a faixa e é ampliada em torno do rosto. Celular: a
- * foto aparece inteira na largura, sem escala, na proporção dela (3:2), e o
- * texto vem no fluxo logo abaixo, sem cobrir rosto nem notebook.
+ * Desktop: a foto cobre a faixa e é ampliada em torno do rosto. Celular:
+ * recorte 4:5 nele, da cabeça até a mesa com o notebook, sem o slide da
+ * parede; o texto vem no fluxo logo abaixo.
  */
 export function SobreHero() {
   return (
-    <section className="relative isolate overflow-clip max-tab:pb-16 tab:flex tab:min-h-[max(720px,42vw)] tab:items-center tab:py-28">
-      <div className="relative -z-10 aspect-[2576/1716] overflow-hidden tab:absolute tab:inset-0 tab:aspect-auto">
+    <section className="relative isolate overflow-clip max-tab:pb-6 tab:flex tab:min-h-[max(720px,42vw)] tab:items-center tab:py-28">
+      <div className="relative -z-10 aspect-[4/5] overflow-hidden tab:absolute tab:inset-0 tab:aspect-auto">
         {/* A escala cresce a partir do rosto, não do centro, para ele não sair do quadro */}
-        <div className="absolute inset-0 tab:-inset-px tab:origin-[73%_50%] tab:scale-[1.3] min-[1600px]:scale-[1.15]">
+        <div className="absolute inset-0 origin-[78%_62%] scale-[1.6] tab:-inset-px tab:origin-[73%_50%] tab:scale-[1.3] min-[1600px]:scale-[1.15]">
           <Image
             src="/v3/breno-faixa.webp"
             alt={SOBRE.portraitAlt}
             fill
             loading="lazy"
             quality={95}
-            sizes="(min-width: 761px) 130vw, 100vw"
+            // No celular a foto 3:2 cobre um 4:5 (1,88x a largura) e ainda escala 1,6x
+            sizes="(min-width: 761px) 130vw, 300vw"
             draggable={false}
-            className="object-cover opacity-90 tab:[object-position:78%_60%]"
+            className="object-cover opacity-90 [object-position:78%_62%] tab:[object-position:78%_60%]"
           />
         </div>
         {/* As quatro camadas abaixo são só degradê: ficam fora da leitura de tela */}

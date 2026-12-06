@@ -6,6 +6,17 @@ export const PALCO_W = 616;
 export const PALCO_H = 380;
 
 /**
+ * `sizes` de uma imagem com `px` de largura no palco. O palco vale 616px a
+ * partir de 1200px de tela; de 1101px a coluna é 7/12 do .wrap menos o vão
+ * de 64px; abaixo disso ocupa o .wrap inteiro (40px ou 24px de respiro).
+ */
+export const palcoSizes = (px: number) => {
+  const k = px / PALCO_W;
+  const f = (n: number) => +n.toFixed(4);
+  return `(min-width: 1200px) ${px}px, (min-width: 1101px) calc((100vw - 144px) * ${f((k * 7) / 12)}), (min-width: 761px) calc((100vw - 80px) * ${f(k)}), calc((100vw - 48px) * ${f(k)})`;
+};
+
+/**
  * Moldura comum dos palcos de serviço: rascunho que vira peça pronta.
  * O DrawGroup envolve só o palco (não a linha inteira) para o desenho
  * começar quando o palco aparece, mesmo com o texto empilhado em cima no celular.

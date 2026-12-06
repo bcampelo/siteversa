@@ -6,8 +6,6 @@
 import { PUBLIC_ENV } from "@/lib/env";
 
 const WHATSAPP_NUMBER = "5568992380529"; // formato internacional, só dígitos
-const WHATSAPP_MESSAGE =
-  "Olá! Vim pelo site da Versa e quero falar sobre um projeto.";
 
 export const SITE = {
   name: "Versa",
@@ -31,14 +29,11 @@ export const SITE = {
     email: "contatoversa.org@gmail.com",
     whatsappNumber: WHATSAPP_NUMBER,
     whatsappDisplay: "+55 (68) 99238-0529",
-    whatsapp: `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-      WHATSAPP_MESSAGE,
-    )}`,
     instagramHandle: "@helloversa",
     instagram: "https://instagram.com/helloversa",
   },
 
-  // Âncoras da home v3, que é uma página só. As outras rotas continuam acessíveis por URL e pelo rodapé.
+  // Âncoras da home v3, que é uma página só. As rotas antigas seguem acessíveis só por URL, com noindex.
   nav: [
     { label: "Serviços", href: "/#servicos" },
     { label: "Trabalhos", href: "/#trabalhos" },
