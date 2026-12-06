@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Caveat, Source_Serif_4 } from "next/font/google";
 import localFont from "next/font/local";
+import { Analytics as VercelAnalytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import "@/components/v3/ink/ink.css";
 
@@ -201,6 +203,9 @@ export default function RootLayout({
 
         <Analytics />
         <WebVitals />
+        {/* Medição da Vercel não usa cookie, então não depende do consentimento */}
+        <VercelAnalytics />
+        <SpeedInsights />
         <ConsentBanner />
       </body>
     </html>
