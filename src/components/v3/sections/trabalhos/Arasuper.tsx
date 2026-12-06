@@ -33,15 +33,21 @@ function Tile({
  * para o laço fechar sem salto, e o `pb-5` completa o intervalo entre a
  * última arte e a primeira repetida: o deslocamento de -50% fica exato.
  */
-function Colunas({ count, compact }: { count: 2 | 3; compact?: boolean }) {
+function Colunas({
+  cols,
+  compact,
+}: {
+  cols: readonly (typeof c.columns)[number][];
+  compact?: boolean;
+}) {
   return (
     <div
       className={cn(
-        "grid gap-5",
-        count === 3 ? "grid-cols-3" : "grid-cols-2",
+        "grid",
+        cols.length === 3 ? "grid-cols-3 gap-5" : "grid-cols-2 gap-3",
       )}
     >
-      {c.columns.slice(0, count).map((col, i) => (
+      {cols.map((col, i) => (
         <div
           key={i}
           className={cn(
@@ -106,7 +112,7 @@ export function Arasuper() {
             className="absolute inset-y-0 left-0 right-[400px] overflow-hidden pr-6 pl-16"
             style={fadeStyle}
           >
-            <Colunas count={3} />
+            <Colunas cols={c.columns} />
           </div>
         </>
       }
@@ -133,10 +139,11 @@ export function Arasuper() {
             </Hand>
           </div>
           <div
-            className="relative h-[420px] overflow-hidden px-6"
+            className="relative h-[460px] overflow-hidden px-4"
             style={fadeStyle}
           >
-            <Colunas count={2} compact />
+            {/* A primeira coluna do desktop tem uma arte só e deixava um vazio no celular; aqui vão as duas com story */}
+            <Colunas cols={[c.columns[2], c.columns[1]]} compact />
           </div>
         </>
       }

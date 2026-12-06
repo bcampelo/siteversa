@@ -48,38 +48,44 @@ export function Translima() {
             {c.note}
           </Hand>
           <PainelDados className="absolute top-[56px] left-[48px] z-[2] w-[470px]" />
-          <ReelsTranslima className="absolute top-[110px] left-[540px] z-[2]" largura="170px" />
+          <ReelsTranslima
+            className="absolute top-[110px] left-[540px] z-[2]"
+            largura="170px"
+          />
         </>
       }
       mobile={
         <div className="grid gap-8 p-5 pb-6">
-          <div className="relative mx-auto h-[190px] w-[122px]">
-            <Burst
-              viewBox="0 0 360 560"
-              cx={180}
-              cy={190}
-              r={150}
-              n={72}
-              min={20}
-              max={90}
-              seed={17}
-              opacity={0.45}
-              delay={0.2}
-              dur={1.8}
-              className="inset-0 h-full w-full"
-            />
-            <Parallax>
-              <Engraving
-                src="/v3/atlas.webp"
-                alt={c.statueAlt}
-                width={360}
-                height={560}
-                className="absolute inset-0 h-full w-full"
-              />
-            </Parallax>
-            <Hand delay={1} className="absolute top-2 left-full z-[3] ml-2 text-[20px] whitespace-nowrap">
+          {/* Nota acima da estátua e dentro do card: ao lado dela saía pela direita no celular */}
+          <div className="grid justify-items-center gap-3">
+            <Hand delay={1} className="max-w-[16ch] text-center text-[20px]">
               {c.note}
             </Hand>
+            <div className="relative h-[190px] w-[122px]">
+              <Burst
+                viewBox="0 0 360 560"
+                cx={180}
+                cy={190}
+                r={150}
+                n={72}
+                min={20}
+                max={90}
+                seed={17}
+                opacity={0.45}
+                delay={0.2}
+                dur={1.8}
+                className="inset-0 h-full w-full"
+              />
+              <Parallax>
+                <Engraving
+                  src="/v3/atlas.webp"
+                  alt={c.statueAlt}
+                  width={360}
+                  height={560}
+                  className="absolute inset-0 h-full w-full"
+                />
+              </Parallax>
+            </div>
           </div>
           <PainelDados />
           <ReelsTranslima className="pt-8" largura="140px" />

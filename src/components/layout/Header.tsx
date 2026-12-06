@@ -19,6 +19,13 @@ function subscribe(onChange: () => void) {
 }
 const scrolledNow = () => window.scrollY > SCROLL_THRESHOLD;
 const scrolledOnServer = () => false;
+/**
+ * Só a home tem #hero, e ela abre com ele na tela. Começar com ele marcado
+ * faz o HTML do servidor já sair com o botão escondido; o observer revela
+ * depois se o hero não estiver visível (ex.: /#sobre). Sem isso o botão
+ * aparecia e sumia logo depois da hidratação.
+ */
+const cobertasIniciais = (path: string) => (path === "/" ? ["hero"] : []);
 
 /**
  * Cabeçalho fixo e transparente no topo. As outras rotas já contam com ele
@@ -34,7 +41,7 @@ export function Header() {
   // fechamento (que têm o seu) estão na tela. Sem esses ids, fica sempre.
   const [cobertas, setCobertas] = useState<{ path: string; ids: string[] }>({
     path: pathname,
-    ids: [],
+    ids: cobertasIniciais(pathname),
   });
   useEffect(() => {
     const alvos = ["hero", "fechamento"]
@@ -43,7 +50,7 @@ export function Header() {
     if (alvos.length === 0) return;
     const io = new IntersectionObserver((entries) => {
       setCobertas((prev) => {
-        const ids = new Set(prev.path === pathname ? prev.ids : []);
+        const ids = new Set(prev.path === pathname ? prev.ids : cobertasIniciais(pathname));
         for (const e of entries) {
           if (e.isIntersecting) ids.add(e.target.id);
           else ids.delete(e.target.id);
@@ -70,7 +77,8 @@ export function Header() {
   }, [pathname]);
   const sobreAtivo = sobre.path === pathname && sobre.ativo;
 
-  const cta = cobertas.path === pathname && cobertas.ids.length > 0 ? "oculto" : "visivel";
+  const idsAtuais = cobertas.path === pathname ? cobertas.ids : cobertasIniciais(pathname);
+  const cta = idsAtuais.length > 0 ? "oculto" : "visivel";
 
   return (
     <header

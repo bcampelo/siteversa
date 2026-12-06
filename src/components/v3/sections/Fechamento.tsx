@@ -1,6 +1,13 @@
 import { Button } from "@/components/ui/Button";
 import { TrackedLink } from "@/components/ui/TrackedLink";
-import { Burst, DrawGroup, Engraving, Hand, Parallax, RevealTitle } from "@/components/v3/ink";
+import {
+  Burst,
+  DrawGroup,
+  Engraving,
+  Hand,
+  Parallax,
+  RevealTitle,
+} from "@/components/v3/ink";
 import { CTA_LABEL, FECHAMENTO } from "@/lib/content-v3";
 import { whatsappUrl } from "@/lib/whatsapp";
 
@@ -47,8 +54,8 @@ export function Fechamento() {
         </Hand>
 
         <RevealTitle className="relative mt-6 font-display text-[min(56px,calc((100vw-48px)/6.3))] leading-[0.94] font-medium tracking-[-0.05em] text-balance [overflow-wrap:break-word] tab:text-[88px] desk:text-[120px]">
-          {FECHAMENTO.title[0]}
-          <br />
+          {/* Espaço antes do <br>: sem ele o texto lido junta as palavras */}
+          {FECHAMENTO.title[0]} <br />
           {FECHAMENTO.title[1]}
         </RevealTitle>
 

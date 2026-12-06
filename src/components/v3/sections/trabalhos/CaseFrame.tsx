@@ -82,7 +82,8 @@ export function CaseFrame({
             ctaLabel={link.label}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[15px] underline decoration-accent underline-offset-4"
+            // min-h-11: área de toque de 44px sem mudar o texto
+            className="inline-flex min-h-11 items-center self-start text-[15px] underline decoration-accent underline-offset-4 tab:self-auto"
           >
             {link.label}
           </TrackedLink>
