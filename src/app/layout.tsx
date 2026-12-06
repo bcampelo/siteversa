@@ -11,6 +11,7 @@ import { WebVitals } from "@/components/analytics/WebVitals";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { MotionProvider } from "@/components/providers/MotionProvider";
+import { PUBLIC_ENV } from "@/lib/env";
 import { SITE } from "@/lib/site";
 
 /* -------------------------------------------------------------------------
@@ -63,10 +64,9 @@ const sourceSerif = Source_Serif_4({
   preload: false,
 });
 
-/** Título e descrição da referência da v3 (a home não tem FAQ nem tagline). */
-const TITLE = "Versa, Rio Branco";
+const TITLE = "Versa | Agência de marketing digital em Rio Branco, AC";
 const DESCRIPTION =
-  "Versa, agência de social media, tráfego pago e sites em Rio Branco, Acre.";
+  "Social media, tráfego pago e sites para empresas de Rio Branco e do Acre, com conversa direta pelo WhatsApp.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -75,20 +75,6 @@ export const metadata: Metadata = {
     template: `%s · ${SITE.name}`,
   },
   description: DESCRIPTION,
-  keywords: [
-    "agência de marketing digital",
-    "tráfego pago",
-    "Meta Ads",
-    "Google Ads",
-    "identidade visual",
-    "design gráfico",
-    "criação de sites",
-    "landing page",
-    "Next.js",
-    "empresa de tecnologia",
-    "Rio Branco",
-    "Acre",
-  ],
   authors: [{ name: SITE.name, url: SITE.url }],
   creator: SITE.name,
   publisher: SITE.name,
@@ -111,6 +97,10 @@ export const metadata: Metadata = {
     follow: true,
     googleBot: { index: true, follow: true, "max-image-preview": "large" },
   },
+  // Vazio desliga: `undefined` não gera a meta tag.
+  verification: PUBLIC_ENV.gscVerification
+    ? { google: PUBLIC_ENV.gscVerification }
+    : undefined,
   category: "technology",
 };
 
@@ -123,15 +113,20 @@ export const viewport: Viewport = {
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
+  "@type": ["LocalBusiness", "ProfessionalService"],
+  "@id": `${SITE.url}/#negocio`,
   name: SITE.name,
   legalName: SITE.legalName,
-  description: SITE.description,
+  description: DESCRIPTION,
   url: SITE.url,
+  image: `${SITE.url}/opengraph-image`,
   email: SITE.contact.email,
   telephone: `+${SITE.contact.whatsappNumber}`,
   foundingDate: SITE.founded,
-  areaServed: { "@type": "Country", name: "Brasil" },
+  areaServed: [
+    { "@type": "City", name: "Rio Branco" },
+    { "@type": "AdministrativeArea", name: "Acre" },
+  ],
   address: {
     "@type": "PostalAddress",
     addressLocality: SITE.city,
@@ -140,26 +135,22 @@ const jsonLd = {
   },
   sameAs: [SITE.contact.instagram],
   knowsAbout: [
-    "Design gráfico",
-    "Identidade visual",
+    "Social media",
     "Tráfego pago",
     "Meta Ads",
     "Google Ads",
-    "Desenvolvimento web",
-    "Next.js",
-    "Inteligência artificial aplicada",
+    "Criação de sites",
+    "Design gráfico",
   ],
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: "Serviços Versa",
-    itemListElement: [
-      "Design Gráfico e Identidade Visual",
-      "Gestão de Tráfego Pago",
-      "Sites Institucionais e Landing Pages",
-    ].map((name) => ({
-      "@type": "Offer",
-      itemOffered: { "@type": "Service", name },
-    })),
+    itemListElement: ["Social media", "Gestão de tráfego pago", "Criação de sites"].map(
+      (name) => ({
+        "@type": "Offer",
+        itemOffered: { "@type": "Service", name },
+      }),
+    ),
   },
 };
 
