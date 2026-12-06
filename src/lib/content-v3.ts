@@ -163,7 +163,7 @@ export const CASES = {
   translima: {
     name: "TransLima Express",
     description:
-      "Tráfego pago no Meta: o seguidor do anúncio saiu de R$ 5,47 para R$ 1,13.",
+      "Tráfego pago no Meta. O custo por seguidor caiu de R$ 5,47 para R$ 1,13.",
     stageLabel:
       "Painel do case da TransLima Express: seguidores vindos do anúncio, custo por seguidor e conversas no WhatsApp, antes e agora, ao lado das capas de dois Reels",
     statueAlt: "Atlas de mármore carregando uma caixa de papelão",
@@ -473,6 +473,6 @@ export const NOT_FOUND = {
   title: "Essa página não chegou.",
   text: "O endereço mudou ou nunca existiu.",
   button: "Voltar ao início",
-  note: "a carga é o cliente, a página não",
+  note: "essa não saiu do rascunho",
   statueAlt: "Atlas de mármore carregando uma caixa de papelão",
 } as const;
