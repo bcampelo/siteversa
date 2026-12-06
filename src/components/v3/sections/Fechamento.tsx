@@ -71,13 +71,12 @@ export function Fechamento() {
           A assinatura é o link para a seção Sobre (/#sobre). O clip-path do .write-in corta o
           contorno de foco, então o link é a caixa de fora e o .write-in fica
           dentro, só com o texto. A rotação também fica no link.
-          O evento `about_open` não existe em VersaEvent (analytics.ts não
-          muda nesta rodada), então vai o mais próximo: cta_click.
+          É navegação interna, então sai como nav_click da seção "sobre".
         */}
         <TrackedLink
           href={FECHAMENTO.sign.href}
-          section="cta-final"
-          event="cta_click"
+          section="sobre"
+          event="nav_click"
           ctaLabel={FECHAMENTO.sign.link}
           className="group relative mt-8 block -rotate-4 rounded-xl p-2 pb-1"
         >
