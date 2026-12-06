@@ -4,9 +4,9 @@ import { SERVICOS_PAGINAS } from "@/lib/servicos";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Serviços em Rio Branco, Acre",
+  title: "Serviços no Acre",
   description:
-    "Criação de sites, sistemas sob medida, tráfego pago e placa NFC de avaliação para negócios de Rio Branco e do Acre.",
+    "Criação de sites, sistemas sob medida, tráfego pago e placa NFC de avaliação para negócios de todo o Acre.",
   alternates: { canonical: "/servicos" },
   robots: { index: false, follow: true },
 };
@@ -28,7 +28,7 @@ export default function ServicosPage() {
             <span className="text-gradient">trabalha.</span>
           </h1>
           <p className="text-lede mt-6 max-w-[54ch] text-fog">
-            Sites, sistemas e anúncios para empresas de Rio Branco e do Acre. Quem conversa com você é quem faz o trabalho.
+            Sites, sistemas e anúncios para empresas de todo o Acre. Quem conversa com você é quem faz o trabalho.
           </p>
         </div>
         <ul className="mt-14 grid gap-4 md:grid-cols-2">
