@@ -3,8 +3,7 @@
  * (site-v3/referencia-desktop.html). Os componentes de seção só leem daqui,
  * nada de texto escrito direto no JSX.
  *
- * Os textos dentro das peças dos clientes (card do Instagram do Sampaio,
- * anúncios da TransLima, artes da Arasuper) são ilustrativos até o Breno
+ * Os textos dentro das peças dos clientes (anúncios da TransLima, artes da Arasuper) são ilustrativos até o Breno
  * confirmar. Os `*Label` são descrições para leitor de tela dos palcos
  * desenhados, que ficam com aria-hidden por dentro.
  */
@@ -107,20 +106,25 @@ export const CASES = {
   sampaio: {
     name: "Sampaio & Gonçalves",
     description: "Social media e landing page do escritório.",
-    /** Sem URL confirmada. O link "Ver ao vivo" só renderiza se isto tiver valor. */
-    url: "",
+    url: "https://sampaioegoncalves.com.br",
     linkLabel: "Ver ao vivo",
     stageLabel:
-      "Landing page e post do Instagram do escritório Sampaio & Gonçalves, ao lado da estátua da Justiça",
+      "Três telas do site do escritório Sampaio & Gonçalves, ao lado da estátua da Justiça",
     statueAlt: "Estátua da Justiça de mármore segurando a balança",
-    landing: {
-      brand: "Sampaio & Gonçalves",
-      title: "Sampaio & Gonçalves Advogados Associados",
-      button: "Fale com o escritório",
-    },
-    card: {
-      tag: "Direito do consumidor",
-      text: "Seus direitos, em linguagem simples.",
+    /** Prints reais do site (968x885). `hero` é a tela principal; as outras abrem em leque. */
+    screens: {
+      hero: {
+        src: "/v3/sampaio/site-hero.webp",
+        alt: "Tela inicial do site: \"Advocacia de perto, em Sena Madureira e em todo o Acre\", com a foto dos dois sócios e o botão Fale com o escritório.",
+      },
+      socios: {
+        src: "/v3/sampaio/site-socios.webp",
+        alt: "Tela dos sócios: retratos do Dr. Gabriel Sampaio Gonçalves e do Dr. Elandio Chaves Sampaio Junior, com nome e registro na OAB.",
+      },
+      areas: {
+        src: "/v3/sampaio/site-areas.webp",
+        alt: "Tela das áreas de atuação: \"Em que podemos ajudar\", com a lista que começa em Direito Ambiental e Agrário.",
+      },
     },
     note: "sério, sem juridiquês",
   },

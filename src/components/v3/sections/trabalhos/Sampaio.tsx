@@ -1,53 +1,73 @@
-import { Burst, Engraving, Hand, Parallax, Pen, ScaleBox } from "@/components/v3/ink";
+import Image from "next/image";
+import { Burst, Engraving, Hand, Parallax, ScaleBox, cssVars } from "@/components/v3/ink";
 import { CASES } from "@/lib/content-v3";
+import { cn } from "@/lib/utils";
 import { CaseFrame } from "./CaseFrame";
 
 const c = CASES.sampaio;
 
-/**
- * As peças do escritório (landing, card do Instagram, seta e nota), todas
- * posicionadas a partir do canto da landing. O chamador escolhe onde esse
- * canto fica: no palco do desktop ou na caixa do celular.
- *
- * Ilustrativas: o botão da landing é um span, nada aqui é link (seção 4.6).
- */
-function Pecas() {
+/*
+  Mesma lógica do Translima: o leque usa as propriedades individuais
+  `translate`, `rotate` e `scale` (Tailwind 4), para a animação `adin`, que
+  mexe só em `transform`, não desfazer a posição durante a entrada.
+*/
+const TELA =
+  "absolute overflow-hidden rounded-[12px] border border-line-dark shadow-[0_30px_60px_-24px_var(--color-ink)]";
+
+function Tela({
+  s,
+  className,
+  w,
+  delay,
+  priority,
+}: {
+  s: { src: string; alt: string };
+  className: string;
+  /** Largura em px do elemento, para o `sizes`. */
+  w: number;
+  delay?: string;
+  priority?: boolean;
+}) {
   return (
+    <div
+      className={cn(TELA, "adin", className)}
+      style={{ width: w, ...(delay ? cssVars({ "--d": delay }) : {}) }}
+    >
+      <Image
+        src={s.src}
+        alt={s.alt}
+        width={968}
+        height={885}
+        sizes={`${w}px`}
+        priority={priority}
+        className="block h-auto w-full"
+      />
+    </div>
+  );
+}
+
+/**
+ * As três telas reais do site e a nota à mão. A principal (hero) fica na
+ * frente e maior; sócios e áreas abrem atrás, em leque. `compact` é a caixa
+ * do celular (760x520); o desktop usa o palco de 1120x600.
+ */
+function Pecas({ compact }: { compact?: boolean }) {
+  const { hero, socios, areas } = c.screens;
+  return compact ? (
     <>
-      <div className="absolute top-0 left-0 z-[1] h-[440px] w-[620px] rounded-[14px] bg-chalk px-9 py-7 text-case-navy">
-        <div className="font-serif text-[15px] leading-[1.55] font-semibold">
-          {c.landing.brand}
-        </div>
-        <p className="mt-12 mb-6 max-w-[9.5ch] font-serif text-[42px] leading-[1.02] font-medium tracking-[-0.02em]">
-          {c.landing.title}
-        </p>
-        <span className="inline-flex h-[42px] items-center rounded-[4px] bg-case-gold px-5 text-[14px] text-case-navy">
-          {c.landing.button}
-        </span>
-      </div>
-      <div className="adin absolute top-[100px] left-[420px] z-[2] w-[250px] rounded-[16px] border border-line-dark bg-ink p-3">
-        <div className="flex aspect-[4/5] flex-col justify-end rounded-[10px] bg-case-navy p-6 font-serif text-[24px] leading-[1.1] text-chalk">
-          <small className="mb-2 font-sans text-[12px] text-case-gold">
-            {c.card.tag}
-          </small>
-          {c.card.text}
-        </div>
-      </div>
-      <svg
-        className="pointer-events-none absolute top-[410px] left-[390px] z-[3] overflow-visible"
-        width="160"
-        height="80"
-        aria-hidden="true"
-      >
-        <Pen
-          d="M150 70 C 110 70, 70 50, 40 14 M40 14 L 52 18 M40 14 L 42 27"
-          delay={0.3}
-        />
-      </svg>
-      <Hand
-        delay={0.6}
-        className="absolute top-[466px] left-[550px] z-[3] text-[24px] whitespace-nowrap"
-      >
+      <Tela s={socios} w={400} delay=".45s" className="top-[40px] left-[10px] z-[1] -rotate-[5deg]" />
+      <Tela s={areas} w={400} delay=".55s" className="top-[60px] left-[350px] z-[1] rotate-[5deg]" />
+      <Tela s={hero} w={500} className="top-[30px] left-[130px] z-[2]" />
+      <Hand delay={1} className="absolute top-[480px] left-[500px] z-[3] text-[24px] whitespace-nowrap">
+        {c.note}
+      </Hand>
+    </>
+  ) : (
+    <>
+      <Tela s={areas} w={440} delay=".45s" className="top-[150px] left-[20px] z-[1] -rotate-[5deg]" />
+      <Tela s={socios} w={440} delay=".55s" className="top-[40px] left-[340px] z-[1] rotate-[5deg]" />
+      <Tela s={hero} w={520} className="top-[60px] left-[140px] z-[2]" />
+      <Hand delay={1} className="absolute top-[540px] left-[600px] z-[3] text-[24px] whitespace-nowrap">
         {c.note}
       </Hand>
     </>
@@ -87,10 +107,7 @@ export function Sampaio() {
               className="absolute top-0 right-0 h-[600px] w-[440px]"
             />
           </Parallax>
-          {/* Canto da landing: 80,70 na referência */}
-          <div className="absolute top-[70px] left-[80px]">
-            <Pecas />
-          </div>
+          <Pecas />
         </>
       }
       mobile={
@@ -123,9 +140,7 @@ export function Sampaio() {
           </div>
           <div className="px-3 pb-3">
             <ScaleBox w={760} h={520}>
-              <div className="absolute top-[10px] left-[20px]">
-                <Pecas />
-              </div>
+              <Pecas compact />
             </ScaleBox>
           </div>
         </>
