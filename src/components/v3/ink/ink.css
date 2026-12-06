@@ -316,3 +316,45 @@
     animation: rise-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
   }
 }
+
+/* =========================================================================
+   Abertura com o Hermes (hero/Abertura.tsx)
+   -------------------------------------------------------------------------
+   Só existe com `abre` no <html>, posta pelo script do <head> na primeira
+   visita da sessão. Enquanto ela dura a página não rola, o Hermes real do
+   hero fica escondido (a cópia do overlay ocupa o lugar dele no fim do voo)
+   e as entradas do hero esperam. Fallback: o overlay some sozinho em 2,5s.
+   ========================================================================= */
+
+@keyframes ab-some {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+.abertura {
+  display: none;
+}
+.abre {
+  overflow: hidden;
+}
+.abre .abertura {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  animation: ab-some 0.4s ease-out 2.5s forwards;
+}
+.ab-palco {
+  width: min(86vw, calc(78svh * 600 / 740));
+  aspect-ratio: 600 / 740;
+}
+.abre #hero img.eg {
+  opacity: 0;
+}
+.abre #hero,
+.abre #hero * {
+  animation-play-state: paused !important;
+}

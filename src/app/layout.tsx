@@ -154,12 +154,10 @@ const jsonLd = {
       "Gestão de tráfego pago",
       "Sites e landing pages",
       "Software sob demanda",
-    ].map(
-      (name) => ({
-        "@type": "Offer",
-        itemOffered: { "@type": "Service", name },
-      }),
-    ),
+    ].map((name) => ({
+      "@type": "Offer",
+      itemOffered: { "@type": "Service", name },
+    })),
   },
 };
 
@@ -182,10 +180,12 @@ export default function RootLayout({
           estado inicial escondido das animações de tinta (ink.css): sem
           script, tudo aparece pronto. `?still` pede o estado final sem
           animação, o mesmo que prefers-reduced-motion, e serve para print.
+          `abre` liga a abertura com o Hermes (hero/Abertura.tsx): só na home,
+          sem âncora, uma vez por sessão; some sozinha em 3s se algo falhar.
         */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){var c=document.documentElement.classList;c.add("js");if(location.search.indexOf("still")>-1)c.add("still")})();`,
+            __html: `(function(){var c=document.documentElement.classList;c.add("js");var s=location.search.indexOf("still")>-1;if(s)c.add("still");try{if(!s&&location.pathname==="/"&&!location.hash&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&!sessionStorage.getItem("abertura")){sessionStorage.setItem("abertura","1");c.add("abre");setTimeout(function(){c.remove("abre")},3000)}}catch(e){}})();`,
           }}
         />
       </head>
