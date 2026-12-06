@@ -14,6 +14,14 @@ import { SOBRE } from "@/lib/content-v3";
 const PALCO_W = 560;
 const PALCO_H = 760;
 
+/** Apaga as bordas laterais e a base do notebook; rosto, ombros e adesivos ficam opacos. */
+const FOTO_MASK =
+  "radial-gradient(60% 62% at 50% 40%, var(--color-ink) 68%, transparent 100%)";
+
+/** Contorno claro fino e brilho do accent: a camisa preta some no fundo escuro sem isso. */
+const FOTO_CONTORNO =
+  "drop-shadow(0 0 1px color-mix(in oklab, var(--color-chalk) 40%, transparent)) drop-shadow(0 0 28px color-mix(in oklab, var(--color-accent) 25%, transparent))";
+
 /** Atraso de entrada da linha do cargo, em segundos. */
 const after = (delay: number) => cssVars({ "--d": `${delay}s` });
 
@@ -25,7 +33,7 @@ const after = (delay: number) => cssVars({ "--d": `${delay}s` });
  * `.final` (espera o `data-drawn`) e não `.settle` (anima ao carregar, e
  * já teria terminado quando o visitante chegasse aqui).
  * A altura vem do palco do retrato, que está no fluxo; o texto fica centrado ao lado dele.
- * A foto é natural, em moldura de 400x500 sobre os raios. O estilo da marca
+ * A foto é um recorte natural sobre os raios, com contorno leve. O estilo da marca
  * está nos traços e nas notas por cima dela.
  */
 export function SobreHero() {
@@ -60,19 +68,25 @@ export function SobreHero() {
                 viewBox={`0 0 ${PALCO_W} ${PALCO_H}`}
                 aria-hidden="true"
               >
+                <Pen d="M78 330 A 210 210 0 0 1 470 190" thin delay={0.5} dur={1.2} />
+                <Pen d="M488 230 A 210 210 0 0 1 496 330" thin tone="fog" delay={1.1} />
                 <Pen d="M268 32 H 292 M280 20 V 44" thin tone="fog" delay={1.3} />
               </svg>
 
-              {/* Foto emoldurada (400x500, 4:5), centrada e um pouco abaixo do meio do palco. Tem fundo próprio, então vai sem máscara */}
-              <div className="sb-photo pointer-events-none absolute top-[160px] left-[80px] h-[500px] w-[400px] overflow-hidden rounded-[18px] border border-line-dark bg-ink-3 shadow-[0_28px_60px_-24px_#000]">
+              {/* Recorte com alfa (712x924, 440px de largura). unoptimized: o WebP já sai pronto com alfa em qualidade 100. O contorno fica no wrapper e a máscara na imagem, senão a máscara cortaria o brilho */}
+              <div
+                className="sb-photo pointer-events-none absolute bottom-[10px] left-1/2 ml-[-220px] w-[440px]"
+                style={{ filter: FOTO_CONTORNO }}
+              >
                 <Image
-                  src="/v3/breno-palestra.webp"
+                  src="/v3/breno-recorte.webp"
                   alt={SOBRE.portraitAlt}
-                  width={880}
-                  height={1100}
-                  sizes="400px"
+                  width={712}
+                  height={924}
+                  unoptimized
                   draggable={false}
-                  className="block h-full w-full object-cover"
+                  className="block h-auto w-full max-w-none"
+                  style={{ maskImage: FOTO_MASK, WebkitMaskImage: FOTO_MASK }}
                 />
               </div>
 
@@ -82,11 +96,11 @@ export function SobreHero() {
                 aria-hidden="true"
               >
                 <Pen
-                  d="M40 112 C 60 125, 90 140, 108 158 M108 158 L 105 145 M108 158 L 94 157"
+                  d="M34 140 C 20 230, 40 330, 100 392 M100 392 L 98 378 M100 392 L 86 389"
                   delay={1.6}
                 />
                 <Pen
-                  d="M40 684 C 60 682, 90 674, 112 663 M112 663 L 98 660 M112 663 L 105 675"
+                  d="M40 676 C 50 650, 80 640, 110 640 M110 640 L 98 632 M110 640 L 98 648"
                   delay={2}
                 />
               </svg>
@@ -96,7 +110,7 @@ export function SobreHero() {
                 as="p"
                 delay={1.4}
                 rotate={-4}
-                className="absolute top-[70px] left-2.5 text-[26px] whitespace-nowrap min-[1280px]:left-[-140px]"
+                className="absolute top-[96px] left-2.5 text-[26px] whitespace-nowrap min-[1280px]:left-[-140px]"
               >
                 {SOBRE.notes.who}
               </Hand>
@@ -104,7 +118,7 @@ export function SobreHero() {
                 as="p"
                 delay={1.8}
                 rotate={-3}
-                className="absolute top-[690px] left-2.5 text-[26px] whitespace-nowrap min-[1280px]:left-[-190px]"
+                className="absolute top-[684px] left-2.5 text-[26px] whitespace-nowrap min-[1280px]:left-[-190px]"
               >
                 {SOBRE.notes.both[0]}
                 <br />
