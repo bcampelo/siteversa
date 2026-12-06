@@ -30,7 +30,7 @@ export function MaisPecas() {
           >
             {MAIS_PECAS.title}
           </h2>
-          <p className="max-w-[40ch] text-[17px] leading-[1.55] text-fog">
+          <p className="rise max-w-[40ch] text-[17px] leading-[1.55] text-fog">
             {MAIS_PECAS.lede}
           </p>
         </header>

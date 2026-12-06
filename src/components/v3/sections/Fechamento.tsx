@@ -53,7 +53,7 @@ export function Fechamento() {
         </RevealTitle>
 
         {/* 366px quebra depois de "fazer" em 2 linhas, como na referência (a 1ª linha mede ~360px) */}
-        <p className="relative mt-8 mb-6 max-w-[366px] text-[17px] leading-[1.55] text-pretty text-fog tab:mt-10">
+        <p className="rise relative mt-8 mb-6 max-w-[366px] text-[17px] leading-[1.55] text-pretty text-fog tab:mt-10">
           {FECHAMENTO.text}
         </p>
 

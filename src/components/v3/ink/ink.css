@@ -278,3 +278,30 @@
     animation: reveal 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
   }
 }
+
+/* =========================================================================
+   Entrada dos blocos de texto (.rise)
+   -------------------------------------------------------------------------
+   Mesma regra de ouro: só esconde com JS ativo, sem `?still` e com movimento
+   permitido. Sobe 16px, clareia e tira 6px de blur em 500ms, uma vez (o
+   <RiseObserver> marca `data-in`). Blur só em bloco de texto, nunca em
+   elemento grande. Propriedades: opacity, transform e filter, sem
+   `transition: all`.
+   ========================================================================= */
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+    filter: blur(6px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js:not(.still) .rise:not([data-in]) {
+    opacity: 0;
+  }
+  .js:not(.still) .rise[data-in] {
+    animation: rise-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+}

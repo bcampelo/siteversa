@@ -28,7 +28,7 @@ export function SobreBio() {
             </Underline>
             {bio.title.after}
           </RevealTitle>
-          <p className="mt-8 max-w-[36ch] text-[17px] leading-[1.55] text-fog">
+          <p className="rise mt-8 max-w-[36ch] text-[17px] leading-[1.55] text-fog">
             {bio.text}
           </p>
         </div>

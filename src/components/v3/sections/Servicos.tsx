@@ -36,7 +36,7 @@ export function Servicos() {
               </Underline>
             </RevealTitle>
           </div>
-          <p className="max-w-[40ch] text-[17px] leading-[1.55] text-fog">
+          <p className="rise max-w-[40ch] text-[17px] leading-[1.55] text-fog">
             {SERVICOS.lede}
           </p>
         </DrawGroup>
@@ -52,7 +52,7 @@ export function Servicos() {
                 <h3 className="mb-4 font-display text-[32px] leading-none font-medium tracking-[-0.04em] text-balance [overflow-wrap:break-word] tab:text-[44px]">
                   {title}
                 </h3>
-                <p className="max-w-[34ch] text-[17px] leading-[1.55] text-fog">{text}</p>
+                <p className="rise max-w-[34ch] text-[17px] leading-[1.55] text-fog">{text}</p>
               </div>
               <Palco />
             </article>

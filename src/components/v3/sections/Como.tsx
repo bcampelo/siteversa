@@ -57,7 +57,7 @@ export function Como() {
             </Underline>
             {ROADMAP.title.after}
           </RevealTitle>
-          <p className="max-w-[40ch] text-[17px] leading-[1.55] text-muted">{ROADMAP.lede}</p>
+          <p className="rise max-w-[40ch] text-[17px] leading-[1.55] text-muted">{ROADMAP.lede}</p>
         </DrawGroup>
 
         <Roadmap />

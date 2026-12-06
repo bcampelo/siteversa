@@ -1,4 +1,6 @@
 import { InkTrail } from "@/components/v3/ink";
+import { RiseObserver } from "@/components/v3/transicoes/RiseObserver";
+import { SectionBridge } from "@/components/v3/transicoes/SectionBridge";
 import { Como } from "@/components/v3/sections/Como";
 import { Fechamento } from "@/components/v3/sections/Fechamento";
 import { Hero } from "@/components/v3/sections/Hero";
@@ -27,11 +29,14 @@ export default function Home() {
   return (
     <>
       <InkTrail />
+      <RiseObserver />
       <Hero />
       <Servicos />
       <Trabalhos />
       <MaisPecas />
+      <SectionBridge to="claro" />
       <Como />
+      <SectionBridge to="escuro" />
       <div id="sobre">
         <SobreHero />
         <SobreBio />
