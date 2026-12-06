@@ -354,7 +354,8 @@ export const SOBRE = {
   /** Duas linhas, com quebra entre elas. */
   title: ["Breno", "Campelo"],
   role: "Fundador da Versa, Rio Branco",
-  portraitAlt: "Breno Campelo, fundador da Versa, dando uma palestra",
+  portraitAlt:
+    "Breno Campelo, fundador da Versa, palestrando com microfone e notebook diante de uma parede com projeção",
   /** Notas à mão no retrato. A segunda tem duas linhas. */
   notes: {
     who: "quem atende é quem faz",
