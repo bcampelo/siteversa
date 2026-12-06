@@ -40,24 +40,3 @@ const MENSAGEM =
 export function whatsappUrl(_source: WhatsAppSource): string {
   return `https://wa.me/${SITE.contact.whatsappNumber}?text=${encodeURIComponent(MENSAGEM)}`;
 }
-
-/**
- * Acrescenta a campanha de origem ao final da mensagem, no clique.
- * Só roda no cliente, porque o servidor não conhece a atribuição do visitante.
- */
-export function withCampaignTag(
-  href: string,
-  campaign?: string,
-  sourceName?: string,
-): string {
-  if (!campaign && !sourceName) return href;
-  try {
-    const url = new URL(href);
-    const current = url.searchParams.get("text") ?? "";
-    const tag = [sourceName, campaign].filter(Boolean).join(" / ");
-    url.searchParams.set("text", `${current}\n\n[origem: ${tag}]`);
-    return url.toString();
-  } catch {
-    return href;
-  }
-}
